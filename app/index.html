@@ -378,9 +378,22 @@ body.compact:not(.orbit) main{min-height:0;height:auto}
 body.compact:not(.orbit) #source{display:none!important}
 #drawer .station-source{color:var(--led);white-space:nowrap;font-size:10px}
 #trackArtSwitch[aria-pressed=true]{color:var(--led)}
+#windowBar #coverBack{display:none}
+body.track-cover #windowBar #coverBack{display:grid;width:32px}
+body.track-cover #artPanel{
+    position:fixed;inset:37px 0 0;z-index:4;width:auto;height:auto;min-height:0;
+    margin:0;padding:0;display:grid;place-items:center;border:0;border-radius:0;background:#0b131b;
+    box-shadow:none;overflow:hidden;cursor:pointer;
+}
+body.track-cover #artBox{
+    width:100%;height:100%;min-height:0;display:grid;place-items:center;
+    margin:0;border:0;border-radius:0;background:none;box-shadow:none;
+}
+body.track-cover #artImage{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:center}
+body.track-cover #artName,body.track-cover #artInfo{display:none}
 </style><script src="starter/playlist.js"></script><script src="places.js"></script><script src="discovery.js"></script><script src="covers.js"></script></head>
 <body><main>
-<header id="windowBar" class="bar plate"><strong>inPump <small>v2.7</small></strong><i aria-hidden="true"></i><button id="settings" aria-label="Settings" title="Settings"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.6"/><path stroke-width="4" d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button><div class="window-title-actions">
+<header id="windowBar" class="bar plate"><strong>inPump <small>v2.7</small></strong><i aria-hidden="true"></i><button id="settings" aria-label="Settings" title="Settings"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.6"/><path stroke-width="4" d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button><button id="coverBack" type="button" aria-label="Back to player" title="Back to player (Esc)">←</button><div class="window-title-actions">
 <button id="windowMinimize" aria-label="Minimize" title="Minimize">−</button>
 <button id="windowMaximize" aria-label="Maximize or restore" title="Maximize or restore">□</button>
 <button id="windowClose" aria-label="Close" title="Close">×</button>
@@ -556,6 +569,7 @@ return filters.every(k=>/^\d+\+$/.test(k)?a.rate>=parseInt(k):tags.includes(k)||
 let artMode=false,trackArtMode=false,artKey='',artJob,coverUrl;
 function showArt(){
 const open=radio?artMode:trackArtMode&&!!local;
+document.body.classList.toggle('track-cover',!radio&&open);
 $('trackArtSwitch').setAttribute('aria-pressed',String(!radio&&open));
 $('trackArtSwitch').disabled=!local;
 $('artSwitch').setAttribute('aria-pressed',open);
@@ -596,6 +610,16 @@ if(target===air&&artMode)render(rows.find(r=>r.favicon)?.favicon)
 }).catch(()=>{})
 }
 function setupArt(){
+function closeTrackCover(){
+    if(!trackArtMode||radio)return;
+    trackArtMode=false;
+    showArt();lines();
+}
+$('coverBack').onclick=closeTrackCover;
+$('artPanel').addEventListener('click',closeTrackCover);
+window.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&!radio&&trackArtMode){event.preventDefault();closeTrackCover()}
+});
 $('trackArtSwitch').onclick=()=>{trackArtMode=!trackArtMode;showArt();lines()};
 $('artSwitch').onclick=()=>{artMode=!artMode;showArt();lines()};
 $('search').addEventListener('input',()=>{if(artMode){artMode=false;showArt();lines()}});
@@ -839,6 +863,8 @@ function setupCompact(){
         if(typeof event.data.compact!=='boolean')return;
         compact=event.data.compact;
         if(compact){
+            trackArtMode=false;
+            showArt();
             document.body.classList.remove('orbit');
             closeDrawer();
         }
