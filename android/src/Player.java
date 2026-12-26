@@ -26,7 +26,7 @@ public class Player extends Activity {
  getWindow().setDecorFitsSystemWindows(false);
  root.setOnApplyWindowInsetsListener((v,w)->{android.graphics.Insets i=w.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout()|WindowInsets.Type.ime());if(imeShown&&!w.isVisible(WindowInsets.Type.ime()))js("document.activeElement?.blur()");imeShown=w.isVisible(WindowInsets.Type.ime());v.setPadding(i.left,i.top,i.right,i.bottom);return w;});
  }
- WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setUseWideViewPort(true);s.setLoadWithOverviewMode(true);s.setTextZoom(100);s.setDomStorageEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setMediaPlaybackRequiresUserGesture(false);
+ WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setUseWideViewPort(true);s.setLoadWithOverviewMode(false);s.setTextZoom(100);s.setDomStorageEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setMediaPlaybackRequiresUserGesture(false);
  web.setWebViewClient(new WebViewClient(){
  public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest r){
  if("https".equals(r.getUrl().getScheme())&&"inpump.example".equals(r.getUrl().getHost())&&r.getUrl().getPath()!=null&&r.getUrl().getPath().startsWith("/starter/")){

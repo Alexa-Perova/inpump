@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src https: data: blob:; media-src https: data: blob:; connect-src https:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=420"><title>inPump 2.6.13 · Stereo Receiver</title>
+<html lang="ru"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src https: data: blob:; media-src https: data: blob:; connect-src https:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>inPump 2.6.14 · Stereo Receiver</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at center,#303337,#090a0d 75%);font: bold 10px Arial,sans-serif;color:var(--ink);--face:#42464b;--edge:#85898f;--ink:#e1e3e5;--led:#ff973f;--low:#ff5722;--high:#ffed9a;--key:#34373b;--well:#111316}
@@ -507,23 +507,20 @@ html{-webkit-text-size-adjust:100%}#bands input{display:block;margin:0 auto 4px}
 #trackCaptionText.caption-scroll{animation:trackCaptionSlide var(--caption-time,6s) linear infinite alternate}
 @keyframes trackCaptionSlide{0%,18%{transform:translateX(0)}82%,100%{transform:translateX(var(--caption-travel,0px))}}
 @media(prefers-reduced-motion:reduce){#trackCaptionText.caption-scroll{animation:none}}
-#deck #coverBack{display:none}
-#deck #recordMode{display:none}
-body.track-cover main{height:100dvh;min-height:0}
+#coverActions{display:none}
+body.track-cover main{height:100vh;height:100dvh;min-height:0;width:100%;overflow:hidden}
 body.track-cover #deck{margin:0;flex:none}
 body.track-cover #deck .plate{height:46px;padding-inline:8px;gap:6px}
 body.track-cover #trackCaption{min-width:0;flex:1}
-body.track-cover #deck .plate #coverBack{width:42px;height:42px;flex:none}
-body.track-cover #deck .plate #recordMode:not([hidden]){
-    display:grid;width:auto;min-width:62px;height:42px;flex:none;padding:0 8px;font-size:11px;white-space:nowrap
-}
+body.track-cover #coverActions{display:flex;flex:none;min-height:38px;padding:3px 8px;gap:8px}
+#coverActions button{flex:none;min-height:32px;padding:3px 10px;font-size:11px;white-space:nowrap}
 #artRecord{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #artBox:has(#artRecord:not([hidden])) #artImage{visibility:hidden}
 #coverEqToggle{display:none}
-body.track-cover #deck .plate>strong,body.track-cover #deck .plate>i,
-body.track-cover #deck .plate>#settings,body.track-cover #deck .plate>#sunKey,
-body.track-cover #source>:not(#artPanel){display:none!important}
-body.track-cover #deck .plate #coverBack,body.track-cover #trackCaption{display:block}
+body.track-cover #deck .plate>i,body.track-cover #deck .plate>#sunKey,
+body.track-cover #source>:not(#artPanel):not(#coverActions){display:none!important}
+body.track-cover #trackCaption{display:block}
+body.track-cover #deck .plate #settings{flex:none}
 body.track-cover #equalizer{margin:4px 0;flex:none}
 body.track-cover #coverEqToggle{display:grid;place-items:center;min-width:36px;min-height:32px}
 body.track-cover #equalizer:not(.cover-expanded) .bank,
@@ -537,24 +534,25 @@ body.track-cover footer{flex:none}
     body.track-cover #deck #spec{height:clamp(28px,9dvh,54px)}
     body.track-cover #deck .mix{padding:0 8px 4px}
     body.track-cover #equalizer .bank{--fh:clamp(32px,9dvh,52px);padding:3px 5px}
+    body.track-cover main:has(#equalizer.cover-expanded){height:auto;min-height:100dvh;overflow:visible}
+    body.track-cover main:has(#equalizer.cover-expanded) #source{min-height:112px}
     body.track-cover footer{padding-block:7px 5px}
     body.track-cover footer button{height:44px}
     body.track-cover footer button b{height:26px;margin-bottom:4px}
 }
 @media(max-height:400px){
-    body.track-cover #deck .plate{height:42px}
-    body.track-cover #deck .plate #coverBack,
-    body.track-cover #deck .plate #recordMode:not([hidden]){height:40px}
+    body.track-cover #deck .plate{height:33px}
+    body.track-cover #deck .plate #settings{height:27px;width:34px}
+    body.track-cover #coverActions{min-height:29px;padding-block:1px}
+    body.track-cover #coverActions button{min-height:27px}
     body.track-cover #deck .glass{margin:2px 6px;padding:3px 5px;row-gap:1px}
     body.track-cover #deck #spec{height:20px}
     body.track-cover #deck .readout{height:15px;padding-bottom:1px}
     body.track-cover #deck .telemetry{min-height:26px;height:26px;gap:5px}
     body.track-cover #deck .telemetry>.grow{height:24px;display:flex;align-items:center}
     body.track-cover #deck #badges{display:none}
-    body.track-cover #deck .mix{padding:0 8px 1px}
+    body.track-cover #deck .mix{display:none}
     body.track-cover #equalizer{margin:2px 0}
-    body.track-cover main:has(#equalizer.cover-expanded){height:auto;min-height:100dvh}
-    body.track-cover main:has(#equalizer.cover-expanded) #source{min-height:112px}
     body.track-cover footer{padding-block:4px 3px}
     body.track-cover footer button{height:37px}
     body.track-cover footer button b{height:22px;margin-bottom:3px}
@@ -565,7 +563,7 @@ body.track-cover #artName,body.track-cover #artInfo{display:none}
 </style><script src="starter/playlist.js"></script><script src="places.js"></script><script src="discovery.js"></script><script src="covers.js"></script><script src="groove.js"></script></head>
 <body><main>
 <section id="deck">
-<header class="bar plate"><strong>inPump <small>v2.6.13</small></strong><i aria-hidden="true"></i><div id="trackCaption"><span id="trackCaptionText"></span></div><button hidden id="recordMode" type="button" aria-label="Режим обложки">ВИНИЛ</button><button id="coverBack" aria-label="Назад к плееру" title="Назад">←</button><button hidden id="sunKey">SUNO</button><button id="settings" aria-label="Настройки" title="Настройки"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.6"/><path stroke-width="4" d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button></header>
+<header class="bar plate"><strong>inPump <small>v2.6.14</small></strong><i aria-hidden="true"></i><div id="trackCaption"><span id="trackCaptionText"></span></div><button hidden id="sunKey">SUNO</button><button id="settings" aria-label="Настройки" title="Настройки"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.6"/><path stroke-width="4" d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button></header>
 
 <div class="glass">
 <div class="meter" aria-label="L"><i id="left"></i></div><canvas id="spec" width="624" height="132"></canvas><div class="meter" aria-label="R"><i id="right"></i></div>
@@ -603,6 +601,7 @@ body.track-cover #artName,body.track-cover #artInfo{display:none}
 <div class="air row tools"><button id="url">＋ URL</button><button id="fav" aria-label="Избранное" title="Избранное" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5 1.2-7-5-5 7-1z"/></svg></button><input class="grow" id="search" enterkeyhint="search" autocomplete="off" type="search" aria-label="Поиск станций" placeholder="ПОИСК"><button id="retry" title="Обновить" aria-label="Обновить"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0-.5 6M20 4v6h-6"/></svg></button></div>
 <div class="list" id="list"></div>
 <div class="list" id="artPanel" hidden><div id="artBox"><b id="artText"></b><img hidden referrerpolicy="no-referrer" alt="" id="artImage"><canvas hidden id="artRecord" aria-hidden="true"></canvas></div><strong id="artName"></strong><small id="artInfo"></small></div>
+<div id="coverActions" class="bar row"><button id="coverBack" type="button">← ПЛЕЙЛИСТ</button><button hidden id="recordMode" type="button" aria-label="Режим обложки">ВИНИЛ</button></div>
 <div class="row disk bottom"><button id="shuffle">⤨ ПЕРЕМЕШАТЬ</button><button id="repeat">⟳ ПОВТОР</button><button id="trackArtSwitch" type="button" title="Обложка трека" aria-label="Обложка трека" aria-pressed="false">▣</button><span id="remain"></span></div>
 <div class="air row bottom"><a id="radioLink" target="_blank" rel="noopener noreferrer">RB</a><span id="place" class="grow clip"></span><button id="scout" hidden>СКАН</button><button id="artSwitch" aria-label="Баннер станции" aria-pressed="false" title="Баннер станции"></button><span id="buffer"></span></div></section>
 <footer><button id="prev"><b>◀◀</b>НАЗАД</button><button id="play"><b>▶</b>ПУСК</button><button id="pause"><b>Ⅱ</b>ПАУЗА</button><button id="stop" class="on"><b>■</b>СТОП</button><button id="next"><b>▶▶</b>ВПЕРЁД</button><button id="load" class="disk"><b>⏏</b>ОТКРЫТЬ</button><button id="globe" class="air"><b><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.7"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M4 6.5q8 3 16 0M4 17.5q8-3 16 0"/></svg></b>ГЛОБУС</button></footer>
