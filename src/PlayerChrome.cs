@@ -1,10 +1,11 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
 partial class Player {
     bool compact;
+    int unfoldedHeight;
     Rectangle fullBounds;
     FormWindowState fullState;
     readonly Size fullMinimum = new Size(350,610);
@@ -15,6 +16,12 @@ partial class Player {
     }
 
     bool HandleChrome(string message) {
+        int height;
+        if(message.StartsWith("folded:height:",StringComparison.Ordinal)&&
+            int.TryParse(message.Substring(14),out height)){
+            if(!compact&&WindowState==FormWindowState.Normal)SetFoldedHeight(height);
+            return true;
+        }
         switch(message) {
             case "window:minimize":
                 WindowState=FormWindowState.Minimized;
@@ -35,6 +42,22 @@ partial class Player {
         }
     }
 
+    void SetFoldedHeight(int height){
+        if(height==0){
+            if(unfoldedHeight==0)return;
+            int restore=unfoldedHeight;
+            unfoldedHeight=0;
+            MinimumSize=fullMinimum;
+            ClientSize=new Size(ClientSize.Width,restore);
+            return;
+        }
+        if(height<200||height>1600)return;
+        if(unfoldedHeight==0)unfoldedHeight=ClientSize.Height;
+        MinimumSize=new Size(fullMinimum.Width,Math.Min(height,250));
+        int target=Math.Min(Screen.FromControl(this).WorkingArea.Height,height);
+        if(ClientSize.Height!=target)ClientSize=new Size(ClientSize.Width,target);
+    }
+
     void ToggleCompact() {
         if(ui.CoreWebView2==null)return;
         if(!compact){
@@ -45,7 +68,7 @@ partial class Player {
             compact=true;
         }else{
             compact=false;
-            MinimumSize=fullMinimum;
+            MinimumSize=unfoldedHeight>0?new Size(fullMinimum.Width,250):fullMinimum;
             Bounds=fullBounds;
             WindowState=fullState;
         }

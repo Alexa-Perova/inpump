@@ -15,7 +15,7 @@ New-Item -ItemType Directory -Force -Path $OutputDirectory | Out-Null
 $exe = Join-Path $OutputDirectory 'inPump.exe'
 $icon = Join-Path $PSScriptRoot 'src/inPump.ico'
 
-& $compiler /nologo /target:winexe /platform:x64 /optimize+ "/out:$exe" "/win32icon:$icon" "/reference:$core" "/reference:$forms" /reference:System.Web.Extensions.dll (Join-Path $PSScriptRoot 'src/Player.cs') (Join-Path $PSScriptRoot 'src/Discovery.cs') (Join-Path $PSScriptRoot 'src/PlayerChrome.cs')
+& $compiler /nologo /target:winexe /platform:x64 /optimize+ "/out:$exe" "/win32icon:$icon" "/reference:$core" "/reference:$forms" /reference:System.Web.Extensions.dll (Join-Path $PSScriptRoot 'src/Player.cs') (Join-Path $PSScriptRoot 'src/Discovery.cs') (Join-Path $PSScriptRoot 'src/PlayerChrome.cs') (Join-Path $PSScriptRoot 'src/PlayerRadio.cs') (Join-Path $PSScriptRoot 'src/RadioStream.cs')
 if ($LASTEXITCODE -ne 0) { throw "C# compilation failed with exit code $LASTEXITCODE." }
 
 Copy-Item -LiteralPath $core,$forms,$loader -Destination $OutputDirectory -Force

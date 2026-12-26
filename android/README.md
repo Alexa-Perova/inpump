@@ -1,6 +1,6 @@
 # inPump for Android
 
-The [GitHub release](https://github.com/Alexa-Perova/inpump/releases/tag/v2.6.10-android) contains the signed APK. Requires Android 8.0 or later. This edition has the original Russian mobile interface. In radio mode, open the globe and show nearby stations to start online discovery when the list is empty. Turn on track artwork from the local playlist bar.
+The [GitHub release](https://github.com/Alexa-Perova/inpump/releases/tag/v2.6.11-android) contains the signed APK. Requires Android 8.0 or later. This edition has the original Russian mobile interface. In radio mode, open the globe and show nearby stations to start online discovery when the list is empty. Turn on track artwork from the local playlist bar.
 
 The project contains the native Java sources, Android manifest and resources, and the editable HTML/CSS/JavaScript UI in `assets/index.html`. The inline hls.js 1.6.13 bundle in that file is a third-party dependency. Its [upstream source](https://github.com/video-dev/hls.js/tree/v1.6.13) and the bundled notices identify its license.
 

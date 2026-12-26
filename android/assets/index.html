@@ -271,10 +271,25 @@ body[data-s="2"] #eq{color:#d2efff}
 #deck .plate #settings{width:44px;height:30px}
 #deck .plate #settings:after{inset:-7px 0}
 #settings svg{width:19px;height:19px}
-#options:not([hidden]){display:grid;grid-template-columns:1.05fr 1fr 1fr 44px;width:min(354px,calc(100% - 12px));padding:7px;gap:6px;box-sizing:border-box}
-#options button{height:44px;padding:0 2px;font-size:12px;white-space:nowrap}
-#options #dismiss{font-size:17px}
-@media(max-width:355px){#options:not([hidden]){gap:4px;padding:5px}#options button{font-size:10px}}
+body.settings-open main{height:100dvh;min-height:0}
+body.settings-open main > :not(#options):not(#deck),body.settings-open #deck > :not(.plate){display:none!important}
+body.settings-open #deck{flex:none;margin-bottom:0}
+body.settings-open #deck .plate #trackCaption,body.settings-open #deck .plate #coverBack{display:none!important}
+#options:not([hidden]){position:relative;inset:auto;display:grid;align-content:start;grid-template-columns:minmax(0,1fr);width:100%;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;gap:10px;padding:10px;box-sizing:border-box;background:transparent;box-shadow:none;border-radius:0}
+#options button{min-height:44px;padding:0 10px;font-size:12px;white-space:nowrap}
+#options .settings-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 1px 2px}
+#options .settings-top h2{margin:0;font-size:17px}
+#options .settings-top #dismiss{min-height:44px;font-size:12px}
+.settings-panel{min-width:0;display:grid;gap:8px;padding:0 8px 8px;border:1px solid #0c1218;border-radius:5px;background:#09161c55;box-shadow:inset 0 1px 2px #0006,0 1px #e3eff81a}
+#options .settings-panel h3{display:flex;align-items:center;min-height:28px;height:auto;margin:0 -8px;padding:0 9px;font-size:12px;font-weight:600}
+#options .settings-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#options .settings-link{min-height:44px;box-sizing:border-box;display:grid;gap:4px;padding:9px 10px;border:1px solid #bcd3e129;border-radius:3px;background:#0f1d2750;color:var(--led);text-decoration:none;line-height:1.25}
+#options .settings-link:hover,#options .settings-link:focus-visible{background:#d4edfa17;border-color:currentColor}
+#options .settings-link span{font-size:11px;color:var(--text,#d9e5eb)}
+#options .settings-link strong::after{content:' ↗';font-weight:400}
+#options .settings-thanks{justify-self:center;width:min(100%,320px);box-sizing:border-box;margin:5px 0;padding:13px 14px 8px;border:1px solid #b9c9cc50;border-radius:4px;background:linear-gradient(150deg,#5e777923,#101a2350);box-shadow:inset 0 0 0 3px #111b23a0;text-align:center;font-family:'Segoe Script','Lucida Handwriting',cursive;font-size:14px;font-weight:400;line-height:1.65;color:#e1e7df;text-wrap:balance}
+@media(max-height:550px){#options:not([hidden]){gap:7px;padding:7px}#options .settings-link{padding-block:7px}}
+#options .settings-signature{display:block;width:max-content;max-width:100%;padding:0 8px 3px;margin:2px auto 0;color:var(--led);font-size:30px;font-weight:400;line-height:1.35;transform:rotate(-5deg)}
 
 #source .bar.air h2{flex:1}
 #source .bar.air button{padding:5px 7px}
@@ -506,8 +521,8 @@ body.track-cover #artName,body.track-cover #artInfo{display:none}
 </style><script src="starter/playlist.js"></script><script src="places.js"></script><script src="discovery.js"></script><script src="covers.js"></script></head>
 <body><main>
 <section id="deck">
-<header class="bar plate"><strong>inPump <small>v2.6.10</small></strong><i aria-hidden="true"></i><div id="trackCaption"><span id="trackCaptionText"></span></div><button id="coverBack" aria-label="Назад к плееру" title="Назад">←</button><button hidden id="sunKey">SUNO</button><button id="settings" aria-label="Настройки" title="Настройки"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.6"/><path stroke-width="4" d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button></header>
-<div id="options" hidden class="row"><button id="skin">ГРАФИТ</button><button id="jingle">⚡ ДЖИНГЛ</button><button id="hiss"></button><button id="dismiss" aria-label="Закрыть настройки">✕</button></div>
+<header class="bar plate"><strong>inPump <small>v2.6.11</small></strong><i aria-hidden="true"></i><div id="trackCaption"><span id="trackCaptionText"></span></div><button id="coverBack" aria-label="Назад к плееру" title="Назад">←</button><button hidden id="sunKey">SUNO</button><button id="settings" aria-label="Настройки" title="Настройки"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.6"/><path stroke-width="4" d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button></header>
+
 <div class="glass">
 <div class="meter" aria-label="L"><i id="left"></i></div><canvas id="spec" width="624" height="132"></canvas><div class="meter" aria-label="R"><i id="right"></i></div>
 <div class="readout row"><div class="clip grow"><div id="title"></div></div><div id="meta"></div></div>
@@ -516,6 +531,23 @@ body.track-cover #artName,body.track-cover #artInfo{display:none}
 <input class="disk" type="range" id="seek" value="0" step=".01" aria-label="Позиция"><div id="status" aria-live="polite">СТОП</div></div>
 <div class="switch">ИСТОЧНИК<button id="mode"><span>LOCAL</span><i></i><span>RADIO</span></button></div></div></div>
 <div class="row mix"><div class="grow"><button type="button" class="mixAction" id="muteKey" aria-pressed="false" title="Двойное нажатие — выключить или вернуть звук">ГРОМКОСТЬ</button><span class="row">◀<input type="range" id="vol" aria-label="Громкость" value="65">◖))</span></div><div class="grow"><button type="button" class="mixAction" id="centerKey" title="Двойное нажатие — баланс по центру">БАЛАНС</button><span class="row">L<input type="range" id="pan" aria-label="Баланс" min="-100" value="0">R</span></div></div>
+</section>
+<section id="options" hidden aria-labelledby="settingsTitle">
+    <header class="settings-top"><h2 id="settingsTitle">Настройки</h2><button id="dismiss" type="button" aria-label="Вернуться к плееру">← Назад</button></header>
+    <section class="settings-panel" aria-labelledby="settingsAppearance">
+        <h3 class="bar" id="settingsAppearance">Оформление</h3>
+        <button id="skin" type="button">ГРАФИТ</button>
+    </section>
+    <section class="settings-panel" aria-labelledby="settingsRadio">
+        <h3 class="bar" id="settingsRadio">Радио</h3>
+        <div class="settings-controls"><button id="jingle" type="button">⚡ ДЖИНГЛ</button><button id="hiss" type="button"></button></div>
+    </section>
+    <section class="settings-panel" aria-labelledby="settingsCreator">
+        <h3 class="bar" id="settingsCreator">От автора</h3>
+        <a class="settings-link" href="https://github.com/Alexa-Perova"><strong>GitHub</strong><span>Исходники, релизы и участие в разработке inPump.</span></a>
+        <a class="settings-link" href="https://suno.com/@alexa_banks"><strong>Suno</strong><span>Мои песни и новые треки.</span></a>
+    </section>
+    <p class="settings-thanks">Спасибо, что скачали inPump и слушаете музыку вместе с ним!<span class="settings-signature">Alexa</span></p>
 </section>
 <section id="equalizer"><header class="bar"><h2 class="grow">ГРАФИЧЕСКИЙ ЭКВАЛАЙЗЕР</h2><button id="eq" class="on">ВКЛ</button><button id="presetBtn">☷ ПРЕСЕТЫ</button></header>
 <div hidden id="presets" class="row keys"></div>
@@ -1267,8 +1299,24 @@ $('vol').style.setProperty('--pct',$('vol').value+'%');
 }
 function extra(){
 const toggle=id=>{$(id).hidden=!$(id).hidden};
-$('settings').onclick=()=>toggle('options');
-$('dismiss').onclick=()=>toggle('options');
+const settings=$('options');
+const showSettings=open=>{
+    settings.hidden=!open;
+    document.body.classList.toggle('settings-open',open);
+    $('settings').setAttribute('aria-expanded',String(open));
+    (open?$('dismiss'):$('settings')).focus();
+};
+$('settings').setAttribute('aria-controls','options');
+$('settings').setAttribute('aria-expanded','false');
+$('settings').onclick=()=>showSettings(settings.hidden);
+$('dismiss').onclick=()=>showSettings(false);
+document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&!settings.hidden){
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        showSettings(false);
+    }
+},true);
 $('presetBtn').onclick=()=>toggle('presets');
 $('presets').addEventListener('click',()=>{$('presets').hidden=true});
 $('append').onclick=()=>$('files').click();

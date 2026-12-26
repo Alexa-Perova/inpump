@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Net;
 using System.Text;
@@ -19,7 +19,7 @@ partial class Player:Form {
  [STAThread]static void Main(string[] args){
  Application.EnableVisualStyles();Application.Run(new Player());
  }
- Player(){Text="inPump 2.7.1   /   SCOUT";ClientSize=new Size(420,Math.Min(900,Screen.PrimaryScreen.WorkingArea.Height-48));MinimumSize=new Size(350,610);BackColor=Color.FromArgb(18,25,30);Controls.Add(ui);AddPlayerChrome();Shown+=Start;}
+ Player(){Text="inPump 2.7.3   /   SCOUT";ClientSize=new Size(420,Math.Min(900,Screen.PrimaryScreen.WorkingArea.Height-48));MinimumSize=new Size(350,610);BackColor=Color.FromArgb(18,25,30);Controls.Add(ui);AddPlayerChrome();Shown+=Start;}
 
  async void Start(object sender,EventArgs args){
  try{
@@ -31,6 +31,7 @@ partial class Player:Form {
  core.NavigationStarting+=(o,e)=>{if(!e.Uri.StartsWith(origin))e.Cancel=true;};
  core.PermissionRequested+=(o,e)=>e.State=CoreWebView2PermissionState.Deny;
  core.WebMessageReceived+=Receive;
+ ConfigureRadioRelay(core);
  core.NewWindowRequested+=(o,e)=>{
  e.Handled=true;
  Uri link;
@@ -38,13 +39,19 @@ partial class Player:Form {
      System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(link.AbsoluteUri){UseShellExecute=true});
  };
 
+ if(Environment.GetEnvironmentVariable("INPUMP_ART_DIAGNOSTICS")=="1")
+     await core.AddScriptToExecuteOnDocumentCreatedAsync("window.inPumpArtDiagnostics=true;");
  core.Navigate(origin+"index.html");
  }catch(Exception ex){MessageBox.Show(ex.Message);Close();}
  }
  async void Receive(object sender,CoreWebView2WebMessageReceivedEventArgs ev){
  if(!ev.Source.StartsWith(origin))return;
  string msg=ev.TryGetWebMessageAsString();
- if(HandleChrome(msg))return;
+ if(HandleChrome(msg)||HandleRadioRelay(msg))return;
+ if(msg.StartsWith("radio:trace:",StringComparison.Ordinal)){
+     WriteRadioTrace(msg.Substring(12));
+     return;
+ }
  if(msg=="compact:toggle"){ToggleCompact();return;}
  int height;
  if(msg.StartsWith("compact:height:",StringComparison.Ordinal) && compact &&
@@ -69,7 +76,7 @@ partial class Player:Form {
  string html="";
  try{
  var req=(HttpWebRequest)WebRequest.Create("https://top-radio.ru/"+m.Groups[2].Value);
- req.AllowAutoRedirect=false;req.AutomaticDecompression=DecompressionMethods.GZip|DecompressionMethods.Deflate;req.UserAgent="inPump/2.7.1";
+ req.AllowAutoRedirect=false;req.AutomaticDecompression=DecompressionMethods.GZip|DecompressionMethods.Deflate;req.UserAgent="inPump/2.7.3";
  using(var timer=new System.Threading.Timer(x=>req.Abort(),null,8500,-1))
  using(var res=(HttpWebResponse)await req.GetResponseAsync())
  using(var reader=new StreamReader(res.GetResponseStream(),Encoding.UTF8)){

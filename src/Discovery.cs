@@ -24,7 +24,7 @@ internal static class Discovery {
             && url.AbsoluteUri.IndexOfAny(new[] { '"', '\r', '\n', ' ' }) < 0;
     }
 
-    private static bool PublicAddress(IPAddress address) {
+    internal static bool PublicAddress(IPAddress address) {
         if (address.AddressFamily != AddressFamily.InterNetwork) return false;
         var a = address.GetAddressBytes();
         return a[0] != 0 && a[0] != 10 && a[0] != 127 && a[0] < 224
@@ -107,7 +107,7 @@ internal static class Discovery {
         }
     }
 
-    private static string Header(string[] lines, string name) {
+    internal static string Header(string[] lines, string name) {
         var prefix = name + ":";
         var line = lines.FirstOrDefault(value => value.StartsWith(prefix, StringComparison.OrdinalIgnoreCase));
         return line == null ? "" : line.Substring(prefix.Length).Trim();
