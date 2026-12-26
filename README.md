@@ -6,14 +6,14 @@ inPump plays local audio and internet radio. Explore stations by city, genre, or
 
 | Platform | Download | Source |
 | --- | --- | --- |
-| Windows x64 · English | [Portable ZIP](https://github.com/Alexa-Perova/inpump/releases/tag/v2.7-windows) | [Windows host](src) and [player interface](app) |
+| Windows x64 · English | [Portable ZIP](https://github.com/Alexa-Perova/inpump/releases/tag/v2.7.1-windows) | [Windows host](src) and [player interface](app) |
 | Android · Russian | [Signed APK](https://github.com/Alexa-Perova/inpump/releases/tag/v2.6.10-android) | [Android source and build instructions](android) |
 
 ## Windows
 
 Extract the entire ZIP and launch **inPump.exe**. Requires x64 Windows, .NET Framework 4.6.2 or later, and the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Automatic web discovery uses the Windows-provided curl.exe.
 
-Double-click the center of the top bar to switch between full and compact views. Compact mode keeps the display, graphic equalizer, and playback controls.
+Double-click the center of the top bar to switch between full and compact views. Compact mode keeps the display, graphic equalizer, and playback controls. Double-click the graphic equalizer, playlist, or radio tuner header to collapse or expand that block. The player remembers each setting.
 
 In **RADIO** mode, open **GLOBE** and select **NEARBY STATIONS**. An empty list starts a search for a nearby city through Radio Browser, Online Radio Box, web results, and Top Radio in supported Russian cities. Public HTTPS streams that pass a muted playback check are added to your local map with a **SOURCE** link. Positions from city listings are approximate. Coverage depends on public listings and compatible streams.
 
@@ -39,4 +39,4 @@ inPump source is released under [GPL-3.0-only](LICENSE). Third-party components 
 
 ## Starter playlist and covers
 
-Both editions include six original songs from Alexa-Perova, created with Suno. The owner includes the tracks with this project under GPL-3.0-only to the extent rights apply. See [the playlist](app/starter/playlist.js) for the track names and order. In local playback, the cover button beside the playlist controls shows embedded MP3 artwork. Automatic globe search is available on Windows and Android. Tuning noise is off by default and can be enabled in settings.
+Both editions include six original songs from Alexa-Perova, created with Suno. The owner includes the tracks with this project under GPL-3.0-only to the extent rights apply. See [the playlist](app/starter/playlist.js) for the track names and order. On Windows, the cover button shows embedded MP3 artwork in the playlist area. The playlist header shows the title, then the artist and album when present. Android uses its own cover screen. Automatic globe search is available on Windows and Android. Windows switches radio streams without an artificial sound and fades in the new stream. Android keeps optional tuning noise off by default.

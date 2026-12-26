@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>inPump 2.7 · Stereo Receiver</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>inPump 2.7.1 · Stereo Receiver</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at center,#303337,#090a0d 75%);font: bold 10px Arial,sans-serif;color:var(--ink);--face:#42464b;--edge:#85898f;--ink:#e1e3e5;--led:#ff973f;--low:#ff5722;--high:#ffed9a;--key:#34373b;--well:#111316}
@@ -378,29 +378,32 @@ body.compact:not(.orbit) main{min-height:0;height:auto}
 body.compact:not(.orbit) #source{display:none!important}
 #drawer .station-source{color:var(--led);white-space:nowrap;font-size:10px}
 #trackArtSwitch[aria-pressed=true]{color:var(--led)}
-#windowBar #coverBack{display:none}
-body.track-cover #windowBar #coverBack{display:grid;width:32px}
-body.track-cover #artPanel{
-    position:fixed;inset:37px 0 0;z-index:4;width:auto;height:auto;min-height:0;
-    margin:0;padding:0;display:grid;place-items:center;border:0;border-radius:0;background:#0b131b;
-    box-shadow:none;overflow:hidden;cursor:pointer;
+#source #coverBack{display:none}
+body.track-cover #source #coverBack{display:grid;place-items:center;min-width:28px}
+body.track-cover #playlistBar h2{display:none}
+body.track-cover #source #artPanel:not([hidden]){
+    display:grid;place-items:center;min-height:0;padding:0;background:#0b131b;overflow:hidden;cursor:pointer;
 }
-body.track-cover #artBox{
-    width:100%;height:100%;min-height:0;display:grid;place-items:center;
-    margin:0;border:0;border-radius:0;background:none;box-shadow:none;
-}
-body.track-cover #artImage{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:center}
+body.track-cover #artBox{width:100%;height:100%;min-height:0;display:grid;place-items:center}
+body.track-cover #artImage{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
 body.track-cover #artName,body.track-cover #artInfo{display:none}
 #trackCaption{display:none;min-width:0;flex:1;overflow:hidden;white-space:nowrap;color:var(--led);font:600 12px 'Segoe UI',sans-serif}
 #trackCaptionText{display:inline-block;white-space:nowrap;will-change:transform}
 #trackCaptionText.caption-scroll{animation:trackCaptionSlide var(--caption-time,6s) linear infinite alternate}
 @keyframes trackCaptionSlide{0%,18%{transform:translateX(0)}82%,100%{transform:translateX(var(--caption-travel,0px))}}
 @media(prefers-reduced-motion:reduce){#trackCaptionText.caption-scroll{animation:none}}
-body.track-cover #windowBar>strong,body.track-cover #windowBar>i{display:none}
+
 body.track-cover #trackCaption{display:block}
+.panel-fold-header{cursor:pointer;user-select:none}
+.panel-fold-header .panel-fold-toggle{width:22px;height:22px;flex:none;padding:0;display:grid;place-items:center}
+.panel-fold-toggle::before{content:"";width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg) translate(-1px,-1px)}
+.panel-fold-toggle[aria-expanded=false]::before{transform:rotate(-45deg)}
+#equalizer.panel-folded > :not(header),#source.panel-folded > :not(header){display:none!important}
+#source.panel-folded{flex:none;min-height:0}
+#equalizer.panel-folded #presetBtn,#source.panel-folded #pageL,#source.panel-folded #pageR{display:none}
 </style><script src="starter/playlist.js"></script><script src="places.js"></script><script src="discovery.js"></script><script src="covers.js"></script></head>
 <body><main>
-<header id="windowBar" class="bar plate"><strong>inPump <small>v2.7</small></strong><i aria-hidden="true"></i><button id="settings" aria-label="Settings" title="Settings"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.6"/><path stroke-width="4" d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button><div id="trackCaption"><span id="trackCaptionText"></span></div><button id="coverBack" type="button" aria-label="Back to player" title="Back to player (Esc)">←</button><div class="window-title-actions">
+<header id="windowBar" class="bar plate"><strong>inPump <small>v2.7.1</small></strong><i aria-hidden="true"></i><button id="settings" aria-label="Settings" title="Settings"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.6"/><path stroke-width="4" d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button><div class="window-title-actions">
 <button id="windowMinimize" aria-label="Minimize" title="Minimize">−</button>
 <button id="windowMaximize" aria-label="Maximize or restore" title="Maximize or restore">□</button>
 <button id="windowClose" aria-label="Close" title="Close">×</button>
@@ -423,7 +426,7 @@ body.track-cover #trackCaption{display:block}
 <div hidden id="presets" class="row keys"></div>
 <div class="row bank"><div class="scale"><span>+12dB</span><span>0dB</span><span>−12dB</span></div><div class="grow" id="bands"></div><canvas id="curve" width="210" height="192"></canvas></div></section>
 <section id="source" class="grow">
-<header class="bar disk"><h2>PLAYLIST <span id="count"></span></h2></header>
+<header id="playlistBar" class="bar disk"><h2>PLAYLIST <span id="count"></span></h2><div id="trackCaption"><span id="trackCaptionText"></span></div><button id="coverBack" type="button" aria-label="Back to playlist" title="Back to playlist (Esc)">←</button></header>
 <header class="bar air"><h2>RADIO TUNER</h2><button id="pageL" aria-label="Previous page">◀</button><span id="total"></span><button id="pageR" aria-label="Next page">▶</button></header>
 <div class="row disk tools"><button id="append">＋ ADD</button><button id="remove">− REMOVE</button><button id="sort">⇅ SORT</button><button id="clear">▥ CLEAR</button></div>
 <div class="air row tools"><button id="url">＋ URL</button><button id="fav" aria-label="Favorites" title="Favorites" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5 1.2-7-5-5 7-1z"/></svg></button><input class="grow" id="search" type="search" aria-label="Search stations" placeholder="SEARCH"><button id="retry" title="Refresh" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0-.5 6M20 4v6h-6"/></svg></button></div>
@@ -862,6 +865,47 @@ async function scanGlobe(town){
     setTimeout(()=>{if(!running){$('scout').textContent='SCAN';$('deep').textContent='DEEP SCAN'}},4200);
 }
 
+const foldedPanels=read('foldedPanels',{})||{};
+const panelHeaders=[];
+function syncFoldedPanels(){
+    $('equalizer').classList.toggle('panel-folded',!!foldedPanels.equalizer);
+    $('source').classList.toggle('panel-folded',!!foldedPanels[radio?'radio':'playlist']);
+    for(const {key,button} of panelHeaders){
+        const expanded=!foldedPanels[key];
+        button.setAttribute('aria-expanded',String(expanded));
+        button.title=(expanded?'Collapse ':'Expand ')+button.dataset.panel;
+        button.setAttribute('aria-label',button.title);
+    }
+}
+function setupFoldedPanels(){
+    for(const [selector,key,name] of [
+        ['#equalizer > header','equalizer','equalizer'],
+        ['#playlistBar','playlist','playlist'],
+        ['#source > header.air','radio','radio tuner']
+    ]){
+        const header=document.querySelector(selector);
+        header.classList.add('panel-fold-header');
+        header.title='Double-click to fold or unfold';
+        const button=make('button',header,'','panel-fold-toggle');
+        button.type='button';
+        button.dataset.panel=name;
+        panelHeaders.push({key,button});
+        function toggle(){
+            foldedPanels[key]=!foldedPanels[key];
+            save('foldedPanels',foldedPanels);
+            syncFoldedPanels();
+            lines();
+        }
+        button.onclick=toggle;
+        header.addEventListener('dblclick',event=>{
+            if(event.target.closest('button,a,input'))return;
+            event.preventDefault();
+            toggle();
+        });
+    }
+    syncFoldedPanels();
+}
+
 function setupCompact(){
     const header=$('windowBar');
     let dragStart;
@@ -966,12 +1010,7 @@ source.connect(gain).connect(master);
 noiseBus=gain;
 source.start();
 }
-function lockSound(){
-if(!noiseBus)return;
-let g=noiseBus,t=ac.currentTime;
-noiseBus=null;g.gain.cancelScheduledValues(t);
-g.gain.setTargetAtTime(0,t,.025)
-}
+
 function fadeNoise(){
 if(noiseBus){let p=noiseBus.gain,t=ac.currentTime,v=p.value;p.cancelScheduledValues(t);p.setValueAtTime(v,t);p.linearRampToValueAtTime(0,t+.045);noiseBus=null}
 }
@@ -994,7 +1033,8 @@ mix();curve()
 }
 if(ac.state==='suspended')ac.resume().catch(()=>notice('AUDIO BLOCKED'))
 }
-function mix(){if(direct&&media)media.volume=+$('vol').value/100;if(master){master.gain.setTargetAtTime(+$('vol').value/100,ac.currentTime,.012);pan.pan.setTargetAtTime(+$('pan').value/100,ac.currentTime,.012)}}
+let directFade=1;
+function mix(){if(direct&&media)media.volume=directFade*+$('vol').value/100;if(master){master.gain.setTargetAtTime(+$('vol').value/100,ac.currentTime,.012);pan.pan.setTargetAtTime(+$('pan').value/100,ac.currentTime,.012)}}
 function curve(){
 let c=ctx('curve');if(!c)return;
 c.clearRect(0,0,210,192);c.save();c.translate(0,51);c.scale(1,1.7);c.fillStyle='#465050';for(let i=0;i<210;i+=10)c.fillRect(i,26,5,1);
@@ -1045,12 +1085,21 @@ audio();let offset=item===current()&&!playing?pos:0;stop();pos=offset;
 if(radio){air=item;page=0;if(item.x!=null&&!document.body.classList.contains('orbit')&&(!center||!nearby||!ordered.slice(0,localCount).includes(item)))locate(item.x,item.y);$('list').scrollTop=0}else local=item;
 playing=true;start=ac.currentTime;direct=false;dirty=true;
 if(!radio&&!item.url){synth();refresh();return}
-if(radio)tuning();const id=generation,token=attempt;
+const id=generation,token=attempt;
 function connect(raw){
 const m=media=new Audio();
-direct=raw;
-if(!raw){m.crossOrigin='anonymous';ac.createMediaElementSource(m).connect(filters[0])}
-else{m.volume=+$('vol').value/100}
+const isStream=radio;
+let streamGain,started=false;
+direct=raw;directFade=isStream?0:1;
+if(!raw){
+    m.crossOrigin='anonymous';
+    const input=ac.createMediaElementSource(m);
+    if(isStream){
+        streamGain=ac.createGain();
+        streamGain.gain.value=0;
+        input.connect(streamGain).connect(filters[0]);
+    }else input.connect(filters[0]);
+}else m.volume=directFade*Number($('vol').value)/100;
 source=radio?'SEARCHING…':'…';
 let timer;
 const valid=()=>generation===id&&media===m;
@@ -1062,7 +1111,26 @@ if(radio&&token===attempt&&alternates.length){play(alternates.shift(),alternates
 stop();notice(radio?'STREAM UNAVAILABLE':'AUDIO ERROR')
 }
 const wait=()=>{clearTimeout(timer);timer=setTimeout(fail,radio?6500:20000)};
-m.onplaying=()=>{if(valid()){clearTimeout(timer);lockSound();if(radio&&source!=='LIVE')start=ac.currentTime;source=radio?'LIVE':'FILE';refresh()}};
+m.onplaying=()=>{
+    if(!valid())return;
+    clearTimeout(timer);
+    if(isStream&&!started){
+        started=true;
+        if(streamGain)streamGain.gain.setTargetAtTime(1,ac.currentTime,.045);
+        else{
+            const began=performance.now();
+            const ramp=()=>{
+                if(!valid())return;
+                directFade=Math.min(1,(performance.now()-began)/160);
+                mix();
+                if(directFade<1)requestAnimationFrame(ramp);
+            };
+            requestAnimationFrame(ramp);
+        }
+    }
+    if(radio&&source!=='LIVE')start=ac.currentTime;
+    source=radio?'LIVE':'FILE';refresh();
+};
 m.onwaiting=m.onstalled=()=>{if(valid()&&radio&&m.readyState<3){source='BUFFER';wait();refresh()}};
 m.onerror=fail;m.onended=()=>{if(valid()){if(radio)fail();else advance()}};
 m.src=item.url;if(!radio)m.currentTime=pos;wait();m.play().catch(fail);refresh()
@@ -1130,6 +1198,7 @@ let icons=['M2 4h3v16H2z M6 12l8-8v16z M14 12l8-8v16z','M5 3l16 9-16 9z','M5 4h5
 document.querySelectorAll('footer button:not(#globe) b').forEach((b,i)=>b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[i]+'"/></svg>');
 }
 function refresh(){
+syncFoldedPanels();
 showArt();
 $('fav').setAttribute('aria-pressed',String(fav));
 details();
@@ -1568,7 +1637,7 @@ async function init(){
 if(!$('earth')||!$('spec'))return;
 for(let i=-90;i<=90;i+=10)make('span',$('dial'),(i>0?'+':'')+i+'°').style.left=i*6+'px';
 for(let i=0;i<4;i++)make('i',$('signal'),'').style.height=(10+i*8)+'px';
-await restorePlaylist();colors();controls();extra();setupArt();setupScout();setupCompact();setupWorld();refresh();
+await restorePlaylist();colors();controls();extra();setupArt();setupScout();setupCompact();setupFoldedPanels();setupWorld();refresh();
 if(window.ResizeObserver)new ResizeObserver(()=>{if(radio&&!document.body.classList.contains('orbit'))lines()}).observe($('list'));magnifier();vernier('ring');vernier('roller');
 window.addEventListener('resize',()=>{resize();dirty=true;refresh()});
 setInterval(()=>{if(!playing)return;if(!radio&&!media&&elapsed()>=local.d)advance();else sequence()},40);

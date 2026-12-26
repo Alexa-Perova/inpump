@@ -19,7 +19,7 @@ partial class Player:Form {
  [STAThread]static void Main(string[] args){
  Application.EnableVisualStyles();Application.Run(new Player());
  }
- Player(){Text="inPump 2.7   /   SCOUT";ClientSize=new Size(420,Math.Min(900,Screen.PrimaryScreen.WorkingArea.Height-48));MinimumSize=new Size(350,610);BackColor=Color.FromArgb(18,25,30);Controls.Add(ui);AddPlayerChrome();Shown+=Start;}
+ Player(){Text="inPump 2.7.1   /   SCOUT";ClientSize=new Size(420,Math.Min(900,Screen.PrimaryScreen.WorkingArea.Height-48));MinimumSize=new Size(350,610);BackColor=Color.FromArgb(18,25,30);Controls.Add(ui);AddPlayerChrome();Shown+=Start;}
 
  async void Start(object sender,EventArgs args){
  try{
@@ -69,7 +69,7 @@ partial class Player:Form {
  string html="";
  try{
  var req=(HttpWebRequest)WebRequest.Create("https://top-radio.ru/"+m.Groups[2].Value);
- req.AllowAutoRedirect=false;req.AutomaticDecompression=DecompressionMethods.GZip|DecompressionMethods.Deflate;req.UserAgent="inPump/2.7";
+ req.AllowAutoRedirect=false;req.AutomaticDecompression=DecompressionMethods.GZip|DecompressionMethods.Deflate;req.UserAgent="inPump/2.7.1";
  using(var timer=new System.Threading.Timer(x=>req.Abort(),null,8500,-1))
  using(var res=(HttpWebResponse)await req.GetResponseAsync())
  using(var reader=new StreamReader(res.GetResponseStream(),Encoding.UTF8)){
