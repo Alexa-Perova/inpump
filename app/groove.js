@@ -279,7 +279,7 @@ function paintTonearm(c,x,y,radius,progress,landing,scratch){
 
 function paintNameplate(c,width,height,pivotX){
     const scale=Math.min(width,height)/330;
-    const brand=document.querySelector('#windowBar strong');
+    const brand=document.querySelector('#windowBar strong, #deck .plate strong');
     const style=brand?getComputedStyle(brand):null;
     const text=brand?.firstChild?.textContent.trim().slice(0,3)||'inP';
     const x=Math.min(width-32*scale,pivotX)-5*scale-5;
@@ -653,9 +653,9 @@ window.inPumpPictureDisc=canvas=>{
     return {
         draw(image,width,height,position,options={}){
             if(!context||!plate||!width||!height)return false;
-            const {time=0,duration=0,engaged=false,running=false,track=null,cycle=0,signal=[0,0,0],rimSignal=quiet,beat=0,scratch=false}=options;
+            const {time=0,duration=0,engaged=false,running=false,track=null,cycle=0,signal=[0,0,0],rimSignal=quiet,beat=0,scratch=false,mobile=false}=options;
             const referenced=Boolean(base.complete&&base.naturalWidth&&referenceArm.complete&&referenceArm.naturalWidth);
-            const side=referenced?Math.min(width,height/.92):Math.min(width,height);
+            const side=mobile?Math.min(width,height)*.96:referenced?Math.min(width,height/.92):Math.min(width,height);
             const factor=side/referenceSize,left=(width-side)/2,top=(height-side)/2;
             const frameInset=Math.max(4,23*factor);
             const size=Math.round(referenced?referenceDisc.radius*2*factor*referenceDiscScale:side*.76);

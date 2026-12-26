@@ -45,7 +45,10 @@ $jars = foreach ($dependency in $dependencies) {
     $jar
 }
 
-Copy-Item -LiteralPath "$PSScriptRoot/../app/discovery.js","$PSScriptRoot/../app/places.js","$PSScriptRoot/../app/covers.js" -Destination $assets
+$webAssets=@('discovery.js','places.js','covers.js','groove.js','turntable-metal.png','turntable-base.png','turntable-arm-reference.png')
+foreach($file in $webAssets){
+    Copy-Item -LiteralPath "$PSScriptRoot/../app/$file" -Destination $assets
+}
 Run-Tool "$tools/aapt2.exe" @('compile','--dir',"$PSScriptRoot/res",'-o',$resources)
 Run-Tool "$tools/aapt2.exe" @('link','-o',$raw,'-I',$platform,'--manifest',
     "$PSScriptRoot/AndroidManifest.xml",'-A',$assets,$resources)

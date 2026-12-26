@@ -32,8 +32,12 @@ public class Player extends Activity {
  if("https".equals(r.getUrl().getScheme())&&"inpump.example".equals(r.getUrl().getHost())&&r.getUrl().getPath()!=null&&r.getUrl().getPath().startsWith("/starter/")){
   return starterResource(r,r.getUrl().getPath().substring(1));
  }
- if("https://inpump.example/discovery.js".equals(r.getUrl().toString())||"https://inpump.example/places.js".equals(r.getUrl().toString())||"https://inpump.example/covers.js".equals(r.getUrl().toString())){
-  try{return new WebResourceResponse("text/javascript","utf-8",getAssets().open(r.getUrl().getLastPathSegment()));}
+ if("https".equals(r.getUrl().getScheme())&&"inpump.example".equals(r.getUrl().getHost())){
+  String path=r.getUrl().getPath();
+  String type=null;
+  if("/discovery.js".equals(path)||"/places.js".equals(path)||"/covers.js".equals(path)||"/groove.js".equals(path))type="text/javascript";
+  if("/turntable-metal.png".equals(path)||"/turntable-base.png".equals(path)||"/turntable-arm-reference.png".equals(path))type="image/png";
+  if(type!=null)try{return new WebResourceResponse(type,"image/png".equals(type)?null:"utf-8",getAssets().open(path.substring(1)));}
   catch(IOException ignored){return new WebResourceResponse("text/plain","utf-8",null);}
  }
  if(HOME.equals(r.getUrl().toString()))try{return new WebResourceResponse("text/html","utf-8",getAssets().open("index.html"));}catch(IOException ex){return new WebResourceResponse("text/plain","utf-8",null);}

@@ -7,7 +7,7 @@ inPump plays local audio and internet radio. Explore stations by city, genre, or
 | Platform | Download | Source |
 | --- | --- | --- |
 | Windows x64 · English | [Portable ZIP](https://github.com/Alexa-Perova/inpump/releases/tag/v2.7.3-windows) | [Windows host](src) and [player interface](app) |
-| Android · Russian | [Signed APK](https://github.com/Alexa-Perova/inpump/releases/tag/v2.6.11-android) | [Android source and build instructions](android) |
+| Android · Russian | [Signed APK](https://github.com/Alexa-Perova/inpump/releases/tag/v2.6.13-android) | [Android source and build instructions](android) |
 
 ## Windows
 

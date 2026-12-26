@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src https: data: blob:; media-src https: data: blob:; connect-src https:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=420"><title>inPump 2.6.10 · Stereo Receiver</title>
+<html lang="ru"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src https: data: blob:; media-src https: data: blob:; connect-src https:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=420"><title>inPump 2.6.13 · Stereo Receiver</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at center,#303337,#090a0d 75%);font: bold 10px Arial,sans-serif;color:var(--ink);--face:#42464b;--edge:#85898f;--ink:#e1e3e5;--led:#ff973f;--low:#ff5722;--high:#ffed9a;--key:#34373b;--well:#111316}
@@ -508,20 +508,64 @@ html{-webkit-text-size-adjust:100%}#bands input{display:block;margin:0 auto 4px}
 @keyframes trackCaptionSlide{0%,18%{transform:translateX(0)}82%,100%{transform:translateX(var(--caption-travel,0px))}}
 @media(prefers-reduced-motion:reduce){#trackCaptionText.caption-scroll{animation:none}}
 #deck #coverBack{display:none}
+#deck #recordMode{display:none}
+body.track-cover main{height:100dvh;min-height:0}
 body.track-cover #deck{margin:0;flex:none}
-body.track-cover #deck .plate>strong,body.track-cover #deck .plate>i,body.track-cover #deck .plate>#settings,
-body.track-cover #deck>.glass,body.track-cover #deck>.mix,body.track-cover #equalizer,
+body.track-cover #deck .plate{height:46px;padding-inline:8px;gap:6px}
+body.track-cover #trackCaption{min-width:0;flex:1}
+body.track-cover #deck .plate #coverBack{width:42px;height:42px;flex:none}
+body.track-cover #deck .plate #recordMode:not([hidden]){
+    display:grid;width:auto;min-width:62px;height:42px;flex:none;padding:0 8px;font-size:11px;white-space:nowrap
+}
+#artRecord{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#artBox:has(#artRecord:not([hidden])) #artImage{visibility:hidden}
+#coverEqToggle{display:none}
+body.track-cover #deck .plate>strong,body.track-cover #deck .plate>i,
+body.track-cover #deck .plate>#settings,body.track-cover #deck .plate>#sunKey,
 body.track-cover #source>:not(#artPanel){display:none!important}
 body.track-cover #deck .plate #coverBack,body.track-cover #trackCaption{display:block}
+body.track-cover #equalizer{margin:4px 0;flex:none}
+body.track-cover #coverEqToggle{display:grid;place-items:center;min-width:36px;min-height:32px}
+body.track-cover #equalizer:not(.cover-expanded) .bank,
+body.track-cover #equalizer:not(.cover-expanded) #presetBtn,
+body.track-cover #equalizer:not(.cover-expanded) #presets{display:none!important}
 body.track-cover #source{flex:1;min-height:0;margin:0}
-body.track-cover #artPanel:not([hidden]){flex:1;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:#0b131b;display:grid;place-items:center}
+body.track-cover #artPanel:not([hidden]){flex:1;min-height:0;margin:0 5px;padding:0;border:1px solid #0a1015;border-radius:4px;background:#0b131b;display:grid;place-items:center;overflow:hidden}
+body.track-cover footer{flex:none}
+@media(max-height:560px){
+    body.track-cover #deck .glass{margin:4px 7px 3px;padding:4px 6px;row-gap:2px}
+    body.track-cover #deck #spec{height:clamp(28px,9dvh,54px)}
+    body.track-cover #deck .mix{padding:0 8px 4px}
+    body.track-cover #equalizer .bank{--fh:clamp(32px,9dvh,52px);padding:3px 5px}
+    body.track-cover footer{padding-block:7px 5px}
+    body.track-cover footer button{height:44px}
+    body.track-cover footer button b{height:26px;margin-bottom:4px}
+}
+@media(max-height:400px){
+    body.track-cover #deck .plate{height:42px}
+    body.track-cover #deck .plate #coverBack,
+    body.track-cover #deck .plate #recordMode:not([hidden]){height:40px}
+    body.track-cover #deck .glass{margin:2px 6px;padding:3px 5px;row-gap:1px}
+    body.track-cover #deck #spec{height:20px}
+    body.track-cover #deck .readout{height:15px;padding-bottom:1px}
+    body.track-cover #deck .telemetry{min-height:26px;height:26px;gap:5px}
+    body.track-cover #deck .telemetry>.grow{height:24px;display:flex;align-items:center}
+    body.track-cover #deck #badges{display:none}
+    body.track-cover #deck .mix{padding:0 8px 1px}
+    body.track-cover #equalizer{margin:2px 0}
+    body.track-cover main:has(#equalizer.cover-expanded){height:auto;min-height:100dvh}
+    body.track-cover main:has(#equalizer.cover-expanded) #source{min-height:112px}
+    body.track-cover footer{padding-block:4px 3px}
+    body.track-cover footer button{height:37px}
+    body.track-cover footer button b{height:22px;margin-bottom:3px}
+}
 body.track-cover #artBox{width:100%;height:100%;min-height:0}
 body.track-cover #artImage{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
 body.track-cover #artName,body.track-cover #artInfo{display:none}
-</style><script src="starter/playlist.js"></script><script src="places.js"></script><script src="discovery.js"></script><script src="covers.js"></script></head>
+</style><script src="starter/playlist.js"></script><script src="places.js"></script><script src="discovery.js"></script><script src="covers.js"></script><script src="groove.js"></script></head>
 <body><main>
 <section id="deck">
-<header class="bar plate"><strong>inPump <small>v2.6.11</small></strong><i aria-hidden="true"></i><div id="trackCaption"><span id="trackCaptionText"></span></div><button id="coverBack" aria-label="Назад к плееру" title="Назад">←</button><button hidden id="sunKey">SUNO</button><button id="settings" aria-label="Настройки" title="Настройки"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.6"/><path stroke-width="4" d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button></header>
+<header class="bar plate"><strong>inPump <small>v2.6.13</small></strong><i aria-hidden="true"></i><div id="trackCaption"><span id="trackCaptionText"></span></div><button hidden id="recordMode" type="button" aria-label="Режим обложки">ВИНИЛ</button><button id="coverBack" aria-label="Назад к плееру" title="Назад">←</button><button hidden id="sunKey">SUNO</button><button id="settings" aria-label="Настройки" title="Настройки"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.6"/><path stroke-width="4" d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button></header>
 
 <div class="glass">
 <div class="meter" aria-label="L"><i id="left"></i></div><canvas id="spec" width="624" height="132"></canvas><div class="meter" aria-label="R"><i id="right"></i></div>
@@ -549,16 +593,16 @@ body.track-cover #artName,body.track-cover #artInfo{display:none}
     </section>
     <p class="settings-thanks">Спасибо, что скачали inPump и слушаете музыку вместе с ним!<span class="settings-signature">Alexa</span></p>
 </section>
-<section id="equalizer"><header class="bar"><h2 class="grow">ГРАФИЧЕСКИЙ ЭКВАЛАЙЗЕР</h2><button id="eq" class="on">ВКЛ</button><button id="presetBtn">☷ ПРЕСЕТЫ</button></header>
+<section id="equalizer"><header class="bar"><h2 class="grow">ГРАФИЧЕСКИЙ ЭКВАЛАЙЗЕР</h2><button id="eq" class="on">ВКЛ</button><button id="presetBtn">☷ ПРЕСЕТЫ</button><button id="coverEqToggle" type="button" aria-controls="eqBank" aria-expanded="false" aria-label="Развернуть эквалайзер">⌄</button></header>
 <div hidden id="presets" class="row keys"></div>
-<div class="row bank"><div class="scale"><span>+12dB</span><span>0dB</span><span>−12dB</span></div><div class="grow" id="bands"></div><canvas id="curve" width="210" height="192"></canvas></div></section>
+<div class="row bank" id="eqBank"><div class="scale"><span>+12dB</span><span>0dB</span><span>−12dB</span></div><div class="grow" id="bands"></div><canvas id="curve" width="210" height="192"></canvas></div></section>
 <section id="source" class="grow">
 <header class="bar disk"><h2>СПИСОК ВОСПРОИЗВЕДЕНИЯ <span id="count"></span></h2></header>
 <header class="bar air"><h2>РАДИОТЮНЕР</h2><button id="pageL" aria-label="Предыдущая страница">◀</button><span id="total"></span><button id="pageR" aria-label="Следующая страница">▶</button></header>
 <div class="row disk tools"><button id="append">＋ ДОБАВИТЬ</button><button id="remove">− УДАЛИТЬ</button><button id="sort">⇅ СОРТИРОВКА</button><button id="clear">▥ ОЧИСТИТЬ</button></div>
 <div class="air row tools"><button id="url">＋ URL</button><button id="fav" aria-label="Избранное" title="Избранное" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5 1.2-7-5-5 7-1z"/></svg></button><input class="grow" id="search" enterkeyhint="search" autocomplete="off" type="search" aria-label="Поиск станций" placeholder="ПОИСК"><button id="retry" title="Обновить" aria-label="Обновить"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0-.5 6M20 4v6h-6"/></svg></button></div>
 <div class="list" id="list"></div>
-<div class="list" id="artPanel" hidden><div id="artBox"><b id="artText"></b><img hidden referrerpolicy="no-referrer" alt="" id="artImage"></div><strong id="artName"></strong><small id="artInfo"></small></div>
+<div class="list" id="artPanel" hidden><div id="artBox"><b id="artText"></b><img hidden referrerpolicy="no-referrer" alt="" id="artImage"><canvas hidden id="artRecord" aria-hidden="true"></canvas></div><strong id="artName"></strong><small id="artInfo"></small></div>
 <div class="row disk bottom"><button id="shuffle">⤨ ПЕРЕМЕШАТЬ</button><button id="repeat">⟳ ПОВТОР</button><button id="trackArtSwitch" type="button" title="Обложка трека" aria-label="Обложка трека" aria-pressed="false">▣</button><span id="remain"></span></div>
 <div class="air row bottom"><a id="radioLink" target="_blank" rel="noopener noreferrer">RB</a><span id="place" class="grow clip"></span><button id="scout" hidden>СКАН</button><button id="artSwitch" aria-label="Баннер станции" aria-pressed="false" title="Баннер станции"></button><span id="buffer"></span></div></section>
 <footer><button id="prev"><b>◀◀</b>НАЗАД</button><button id="play"><b>▶</b>ПУСК</button><button id="pause"><b>Ⅱ</b>ПАУЗА</button><button id="stop" class="on"><b>■</b>СТОП</button><button id="next"><b>▶▶</b>ВПЕРЁД</button><button id="load" class="disk"><b>⏏</b>ОТКРЫТЬ</button><button id="globe" class="air"><b><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.7"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M4 6.5q8 3 16 0M4 17.5q8-3 16 0"/></svg></b>ГЛОБУС</button></footer>
@@ -719,6 +763,64 @@ const tags=fold([a.name,a.genre,a.lang,a.codec,a.tags].join(" "));
 return filters.every(k=>/^\d+\+$/.test(k)?a.rate>=parseInt(k):tags.includes(fold(k))||Object.keys(styles).some(w=>styles[w]===k&&tags.includes(fold(w))))
 }
 let artMode=false,trackArtMode=false,artKey='',artJob,coverUrl;
+const recordModes=['photo','groove','scratch'];
+const recordLabels={photo:'ОБЛОЖКА',groove:'ВИНИЛ',scratch:'ПРОЯВЛЕНИЕ'};
+const recordBands=[[32,95],[95,210],[210,430],[430,850],[850,1700],[1700,3500],[3500,7400],[7400,14500]];
+let recordMode=read('mobileRecordMode','groove');
+if(!recordModes.includes(recordMode))recordMode='groove';
+let mobileRecord,recordKick,recordKickMean=0,recordKickPulse=0,lastRecordKick=0,lastRecordFrame=0;
+const recordKickWave=new Float32Array(1024);
+const recordEnergy=new Float32Array(recordBands.length);
+
+function drawMobileRecord(t){
+    const canvas=$('artRecord'),box=$('artBox'),image=$('artImage');
+    const width=box.clientWidth,height=box.clientHeight;
+    if(!trackArtMode||radio||recordMode==='photo'||image.hidden||!image.complete||
+        !image.naturalWidth||!width||!height||!window.inPumpPictureDisc){
+        canvas.hidden=true;
+        return;
+    }
+    if(!mobileRecord)mobileRecord=window.inPumpPictureDisc(canvas);
+    const dt=lastRecordFrame?Math.min(.075,(t-lastRecordFrame)/1000):0;
+    lastRecordFrame=t;
+    const audible=playing&&an&&ac&&!direct&&Number($('vol').value)>0;
+    if(audible){
+        recordBands.forEach(([low,high],i)=>{
+            const first=Math.max(1,Math.floor(low*an.fftSize/ac.sampleRate));
+            const last=Math.min(data.length,Math.max(first+1,Math.ceil(high*an.fftSize/ac.sampleRate)));
+            let sum=0;
+            for(let bin=first;bin<last;bin++)sum+=data[bin]**2;
+            recordEnergy[i]=Math.sqrt(sum/Math.max(1,last-first))/255;
+        });
+        if(!recordKick){
+            const lowPass=ac.createBiquadFilter();
+            lowPass.type='lowpass';lowPass.frequency.value=155;
+            recordKick=ac.createAnalyser();recordKick.fftSize=recordKickWave.length;
+            pan.connect(lowPass).connect(recordKick);
+        }
+        recordKick.getFloatTimeDomainData(recordKickWave);
+        let power=0;
+        for(const value of recordKickWave)power+=value*value;
+        const level=Math.sqrt(power/recordKickWave.length);
+        if(!recordKickMean)recordKickMean=level;
+        const rise=level/Math.max(.008,recordKickMean);
+        recordKickPulse*=Math.exp(-dt/.17);
+        if(rise>1.14&&level-recordKickMean>.008&&t-lastRecordKick>170){
+            recordKickPulse=Math.max(recordKickPulse,Math.min(1,.58+(rise-1)*1.05));
+            lastRecordKick=t;
+        }
+        recordKickMean+=(level-recordKickMean)*(1-Math.exp(-dt/.54));
+    }else{
+        recordEnergy.fill(0);
+        recordKickMean=recordKickPulse=0;
+    }
+    const scale=Math.min(1.5,window.devicePixelRatio||1,850/Math.max(width,height));
+    const position=Math.max(0,elapsed());
+    canvas.hidden=!mobileRecord.draw(image,Math.round(width*scale),Math.round(height*scale),position,{
+        time:t,duration:local?.d,track:local,cycle:armPlaybackCycle,engaged:playing||position>0,
+        running:playing,rimSignal:recordEnergy,beat:recordKickPulse,scratch:recordMode==='scratch',mobile:true
+    });
+}
 function channelName(a){return a.name.replace(/\s*·\s*\d{2,3}(?:[.,]\d+)?\s*(?:FM|МГц)\s*$/i,'').trim()||a.name}
 function channelBand(a){return a.name.match(/(\d{2,3}(?:[.,]\d+)?)\s*(?:FM|МГц)\s*$/i)?.[1]?.replace('.',',')}
 let trackCaptionTimer;
@@ -738,14 +840,25 @@ function setTrackCaption(text,scroll=false){
     });
 }
 
+function setCoverEqExpanded(expanded){
+    $('equalizer').classList.toggle('cover-expanded',expanded);
+    const toggle=$('coverEqToggle');
+    toggle.setAttribute('aria-expanded',String(expanded));
+    toggle.setAttribute('aria-label',expanded?'Свернуть эквалайзер':'Развернуть эквалайзер');
+    toggle.textContent=expanded?'⌃':'⌄';
+    if(!expanded)$('presets').hidden=true;
+}
+
 function showArt(){
 const open=radio?artMode:trackArtMode&&!!local;
-document.body.classList.toggle('track-cover',!radio&&open);
+const coverOpen=!radio&&open;
+if(coverOpen&&!document.body.classList.contains('track-cover'))setCoverEqExpanded(false);
+document.body.classList.toggle('track-cover',coverOpen);
 $('trackArtSwitch').setAttribute('aria-pressed',String(!radio&&open));
 $('trackArtSwitch').disabled=!local;
 $('artSwitch').setAttribute('aria-pressed',open);
 $('artPanel').hidden=!open;$('list').hidden=open;
-if(!open){clearTimeout(trackCaptionTimer);artKey='';artJob?.abort();if(coverUrl){URL.revokeObjectURL(coverUrl);coverUrl=null}return}
+if(!open){$('artRecord').hidden=true;clearTimeout(trackCaptionTimer);artKey='';artJob?.abort();if(coverUrl){URL.revokeObjectURL(coverUrl);coverUrl=null}return}
 if(!radio){
     const track=local,key='track:'+track.url;
     $('artName').textContent=track.name;$('artName').title=track.name;
@@ -753,7 +866,7 @@ if(!radio){
     if(artKey===key)return;
     artKey=key;artJob?.abort();artJob=new AbortController();
     if(coverUrl){URL.revokeObjectURL(coverUrl);coverUrl=null}
-    const image=$('artImage');image.hidden=true;image.removeAttribute('src');
+    const image=$('artImage');$('artRecord').hidden=true;image.hidden=true;image.removeAttribute('src');
     $('artText').textContent=track.name.slice(0,2).toUpperCase();
     clearTimeout(trackCaptionTimer);
     const started=performance.now();
@@ -778,7 +891,7 @@ $('artName').textContent=channelName(air);$('artName').title=air.name;
 $('artInfo').textContent=[channelBand(air)?channelBand(air)+' FM':air.genre,air.codec,air.rate?air.rate+' kbps':''].filter(Boolean).join(' · ');
 if(artKey===air.url)return;
 artKey=air.url;artJob?.abort();artJob=new AbortController();
-const img=$('artImage');img.hidden=true;img.removeAttribute('src');
+const img=$('artImage');$('artRecord').hidden=true;img.hidden=true;img.removeAttribute('src');
 $('artText').textContent=air.name.slice(0,2).toUpperCase();
 const render=url=>{
 if(!url||!/^https:\/\//i.test(url))return;
@@ -792,6 +905,21 @@ if(target===air&&artMode)render(rows.find(r=>r.favicon)?.favicon)
 }).catch(()=>{})
 }
 function setupArt(){
+$('coverEqToggle').onclick=()=>setCoverEqExpanded(!$('equalizer').classList.contains('cover-expanded'));
+const mode=$('recordMode');
+mode.hidden=!(window.inPumpPictureDisc&&CanvasRenderingContext2D.prototype.createConicGradient&&CanvasRenderingContext2D.prototype.roundRect);
+if(mode.hidden)recordMode='photo';
+const updateMode=()=>{
+    mode.textContent=recordLabels[recordMode];
+    mode.setAttribute('aria-label','Режим обложки: '+recordLabels[recordMode]);
+};
+mode.onclick=()=>{
+    recordMode=recordModes[(recordModes.indexOf(recordMode)+1)%recordModes.length];
+    save('mobileRecordMode',recordMode);
+    updateMode();
+    drawMobileRecord(performance.now());
+};
+updateMode();
 $('coverBack').onclick=()=>{trackArtMode=false;showArt();lines()};
 $('trackArtSwitch').onclick=()=>{trackArtMode=!trackArtMode;showArt();lines()};
 $('artSwitch').onclick=()=>{artMode=!artMode;showArt();lines()};
@@ -1253,7 +1381,8 @@ let a=radio?matches():tracks;if(radio&&nearby)a.sort((x,y)=>(distances.get(x)??-
 let i=a.indexOf(current());if(i<0&&dir<0)i=0;if(!radio&&shuffle&&n>1)dir=1+Math.floor(Math.random()*(n-1));
 play(a[(i+dir+n)%n])
 }
-function advance(){pos=0;if(repeat)play();else step(1)}
+let armPlaybackCycle=0;
+function advance(){armPlaybackCycle++;pos=0;if(repeat)play();else step(1)}
 function make(tag,parent,txt,cls=''){let e=document.createElement(tag);e.className=cls;e.textContent=txt;parent.append(e);return e}
 function lines(){
 if(artMode&&radio){$('place').textContent=stationPlace(air);$('place').title=$('place').textContent;$('total').textContent='СТАНЦИЯ';showArt();$('pageL').hidden=$('pageR').hidden=true;return}
@@ -1765,14 +1894,21 @@ let dt=Math.min(3,(t-last)/16);last=t;
 if(document.body.classList.contains('orbit')){
 if(!drag&&Math.abs(vx)+Math.abs(vy)>.03/zoom){move(vx*dt,vy*dt);vx*=.88**dt;vy*=.88**dt}
 if(settle&&auto&&!drag&&!zoomHeld&&t>=settle){settle=0;tuneNearest()}if(dirty||(needsFinal&&t>=previewUntil)||solarBucket!==Math.floor(Date.now()/solarInterval)){space();planet()} satellites(t)
-}else deck(t)
+}else if(!document.body.classList.contains('settings-open')){
+    deck(t);
+    if(trackArtMode&&!radio)drawMobileRecord(t);
+}
 }
 }
 function wakeDisplay(){
  if(document.hidden)return;
  dirty=true;last=0;
  if(playing&&ac&&ac.state!=='running'&&ac.state!=='closed')ac.resume().catch(()=>{});
- if(!document.body.classList.contains('orbit'))deck(performance.now())
+ if(!document.body.classList.contains('orbit')&&!document.body.classList.contains('settings-open')){
+    const now=performance.now();
+    deck(now);
+    if(trackArtMode&&!radio)drawMobileRecord(now);
+ }
 }
 function init(){
 document.addEventListener('visibilitychange',wakeDisplay);
