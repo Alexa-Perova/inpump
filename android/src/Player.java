@@ -200,7 +200,7 @@ public class Player extends Activity {
  }
  }
  public void onBackPressed(){if(suno!=null){musicBack();return;}
- web.evaluateJavascript("(()=>{if($('drawer').classList.contains('open'))closeDrawer();else if(document.body.classList.contains('orbit'))$('back').click();else if(artMode&&radio)$('artSwitch').click();else return false;return true})()",v->{if(!"true".equals(v))moveTaskToBack(true);});
+ web.evaluateJavascript("(()=>{if($('drawer').classList.contains('open'))closeDrawer();else if(document.body.classList.contains('orbit'))$('back').click();else if(trackArtMode&&!radio)$('coverBack').click();else if(artMode&&radio)$('artSwitch').click();else return false;return true})()",v->{if(!"true".equals(v))moveTaskToBack(true);});
  }
  protected void onDestroy(){
  closeMusic();active=null;stopService(new Intent(this,Playback.class));pool.shutdownNow();web.destroy();super.onDestroy();

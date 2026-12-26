@@ -391,9 +391,16 @@ body.track-cover #artBox{
 }
 body.track-cover #artImage{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:center}
 body.track-cover #artName,body.track-cover #artInfo{display:none}
+#trackCaption{display:none;min-width:0;flex:1;overflow:hidden;white-space:nowrap;color:var(--led);font:600 12px 'Segoe UI',sans-serif}
+#trackCaptionText{display:inline-block;white-space:nowrap;will-change:transform}
+#trackCaptionText.caption-scroll{animation:trackCaptionSlide var(--caption-time,6s) linear infinite alternate}
+@keyframes trackCaptionSlide{0%,18%{transform:translateX(0)}82%,100%{transform:translateX(var(--caption-travel,0px))}}
+@media(prefers-reduced-motion:reduce){#trackCaptionText.caption-scroll{animation:none}}
+body.track-cover #windowBar>strong,body.track-cover #windowBar>i{display:none}
+body.track-cover #trackCaption{display:block}
 </style><script src="starter/playlist.js"></script><script src="places.js"></script><script src="discovery.js"></script><script src="covers.js"></script></head>
 <body><main>
-<header id="windowBar" class="bar plate"><strong>inPump <small>v2.7</small></strong><i aria-hidden="true"></i><button id="settings" aria-label="Settings" title="Settings"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.6"/><path stroke-width="4" d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button><button id="coverBack" type="button" aria-label="Back to player" title="Back to player (Esc)">←</button><div class="window-title-actions">
+<header id="windowBar" class="bar plate"><strong>inPump <small>v2.7</small></strong><i aria-hidden="true"></i><button id="settings" aria-label="Settings" title="Settings"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.6"/><path stroke-width="4" d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button><div id="trackCaption"><span id="trackCaptionText"></span></div><button id="coverBack" type="button" aria-label="Back to player" title="Back to player (Esc)">←</button><div class="window-title-actions">
 <button id="windowMinimize" aria-label="Minimize" title="Minimize">−</button>
 <button id="windowMaximize" aria-label="Maximize or restore" title="Maximize or restore">□</button>
 <button id="windowClose" aria-label="Close" title="Close">×</button>
@@ -567,6 +574,23 @@ const tags=[a.name,a.genre,a.lang,a.codec,a.tags].join(' ').toLowerCase();
 return filters.every(k=>/^\d+\+$/.test(k)?a.rate>=parseInt(k):tags.includes(k)||Object.keys(styles).some(w=>styles[w]===k&&tags.includes(w)))
 }
 let artMode=false,trackArtMode=false,artKey='',artJob,coverUrl;
+let trackCaptionTimer;
+function setTrackCaption(text,scroll=false){
+    const viewport=$('trackCaption'),label=$('trackCaptionText');
+    label.textContent=text;
+    label.classList.remove('caption-scroll');
+    if(!scroll)return;
+    requestAnimationFrame(()=>{
+        if(label.textContent!==text||!document.body.classList.contains('track-cover'))return;
+        const distance=label.scrollWidth-viewport.clientWidth;
+        if(distance>0){
+            label.style.setProperty('--caption-travel',(-distance-10)+'px');
+            label.style.setProperty('--caption-time',Math.max(4,distance/24+2)+'s');
+            label.classList.add('caption-scroll');
+        }
+    });
+}
+
 function showArt(){
 const open=radio?artMode:trackArtMode&&!!local;
 document.body.classList.toggle('track-cover',!radio&&open);
@@ -574,7 +598,7 @@ $('trackArtSwitch').setAttribute('aria-pressed',String(!radio&&open));
 $('trackArtSwitch').disabled=!local;
 $('artSwitch').setAttribute('aria-pressed',open);
 $('artPanel').hidden=!open;$('list').hidden=open;
-if(!open){artKey='';artJob?.abort();if(coverUrl){URL.revokeObjectURL(coverUrl);coverUrl=null}return}
+if(!open){clearTimeout(trackCaptionTimer);artKey='';artJob?.abort();if(coverUrl){URL.revokeObjectURL(coverUrl);coverUrl=null}return}
 if(!radio){
     const track=local,key='track:'+track.url;
     $('artName').textContent=track.name;$('artName').title=track.name;
@@ -584,9 +608,20 @@ if(!radio){
     if(coverUrl){URL.revokeObjectURL(coverUrl);coverUrl=null}
     const image=$('artImage');image.hidden=true;image.removeAttribute('src');
     $('artText').textContent=track.name.slice(0,2).toUpperCase();
-    window.inPumpCover(track,artJob.signal).then(cover=>{
-        if(!cover||radio||local!==track||!trackArtMode||artKey!==key)return;
-        coverUrl=URL.createObjectURL(cover);
+    clearTimeout(trackCaptionTimer);
+    const started=performance.now();
+    const title=track.name.replace(/\.mp3$/i,'');
+    setTrackCaption(title);
+    window.inPumpReadTrack(track,artJob.signal).then(info=>{
+        if(!info||radio||local!==track||!trackArtMode||artKey!==key)return;
+        const trackTitle=info.title||title;
+        const credits=[info.artist,info.album].filter(Boolean).join(' · ');
+        setTrackCaption(trackTitle);
+        trackCaptionTimer=setTimeout(()=>{
+            if(!radio&&local===track&&trackArtMode)setTrackCaption(credits||trackTitle,true);
+        },Math.max(0,3000-(performance.now()-started)));
+        if(!info.cover)return;
+        coverUrl=URL.createObjectURL(info.cover);
         image.onload=()=>{image.hidden=false};image.onerror=()=>{image.hidden=true};image.src=coverUrl;
     }).catch(()=>{});
     return;
