@@ -1,0 +1,12 @@
+/dist/
+*.user
+*.pfx
+.env
+
+/android/build/
+*.jks
+*.keystore
+*.p12
+*.dpapi
+*.apk
+*.idsig

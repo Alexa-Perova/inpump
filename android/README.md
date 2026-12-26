@@ -1,0 +1,20 @@
+# inPump for Android
+
+The [GitHub release](https://github.com/Alexa-Perova/inpump/releases/tag/v2.6.9-android) contains the signed APK. Requires Android 8.0 or later. This edition has the original Russian mobile interface. In radio mode, open the globe and show nearby stations to start online discovery when the list is empty. Turn on track artwork from the local playlist bar.
+
+The project contains the native Java sources, Android manifest and resources, and the editable HTML/CSS/JavaScript UI in `assets/index.html`. The inline hls.js 1.6.13 bundle in that file is a third-party dependency. Its [upstream source](https://github.com/video-dev/hls.js/tree/v1.6.13) and the bundled notices identify its license.
+
+## Build on Windows
+
+Use JDK 17, Android SDK Platform 35, and Android SDK Build Tools 35.0.0. If aapt2 cannot open a directory with non-ASCII characters in its path, build from an ASCII path or map the checkout to a temporary drive letter.
+
+```powershell
+.\Build.ps1 -AndroidSdk 'C:\path\to\Android\Sdk' -Jdk 'C:\path\to\jdk-17'
+```
+
+The script prints the path to the aligned unsigned APK. To install your contributor build, sign it with your own test key. Android requires the original signing key for in-place updates to the official APK.
+
+
+
+
+The build downloads OkHttp 4.12.0, Okio 3.6.0, and Kotlin 1.9.10 from Maven Central. See the [Android dependency notices](assets/NETWORK-NOTICES.txt).
