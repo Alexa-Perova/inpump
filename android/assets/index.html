@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src https: data: blob:; media-src https: data: blob:; connect-src https:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>inPump 2.6.15 · Stereo Receiver</title>
+<html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src https: data: blob:; media-src https: data: blob:; connect-src https:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>inPump 2.6.16 · Stereo Receiver</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at center,#303337,#090a0d 75%);font: bold 10px Arial,sans-serif;color:var(--ink);--face:#42464b;--edge:#85898f;--ink:#e1e3e5;--led:#ff973f;--low:#ff5722;--high:#ffed9a;--key:#34373b;--well:#111316}
@@ -589,7 +589,8 @@ body:not(.orbit):not(.settings-open):not(.sun) #deck,
 body:not(.orbit):not(.settings-open):not(.sun) #equalizer{flex:none}
 body:not(.radio):not(.orbit) #source{min-height:0}
 #playlistTools{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;padding:3px;flex:none}
-#playlistTools button{display:grid;place-items:center;min-width:0;padding:0;font:600 16px/1 Arial,sans-serif}
+#playlistTools button{display:grid;place-items:center;min-width:0;padding:0}
+#playlistTools svg{display:block;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 #playlistTools button.on,#playlistTools button[aria-pressed=true]{color:var(--led)}
 body:not(.radio) #source #list{min-height:0;margin:0 3px 3px;overflow:auto}
 body:not(.radio) #source .line{height:clamp(25px,3.8dvh,32px);min-height:25px}
@@ -614,7 +615,8 @@ body.track-cover main:has(#equalizer.eq-expanded){overflow-y:auto}
 #source #playlistTools button.on,#source #playlistTools button[aria-pressed=true],#source .air.tools button.on{
     background:linear-gradient(#1c2a33,#34424b);color:var(--led);box-shadow:inset 0 1px 3px #0008
 }
-#source #playlistTools button:active,#source .air.tools button:active,#source .bar #pageL:active,#source .bar #pageR:active,#eqFold:active{
+#source #playlistTools button:active{transform:none;box-shadow:inset 0 1px 3px #000a;filter:brightness(.91)}
+#source .air.tools button:active,#source .bar #pageL:active,#source .bar #pageR:active,#eqFold:active{
     transform:translateY(1px);box-shadow:inset 0 1px 3px #000a;filter:brightness(.91)
 }
 footer button b,footer #globe b{
@@ -631,7 +633,7 @@ footer button:active b,footer button.on:active b{
 </style><script src="starter/playlist.js"></script><script src="places.js"></script><script src="discovery.js"></script><script src="covers.js"></script><script src="groove.js"></script></head>
 <body><main>
 <section id="deck">
-<header class="bar plate"><strong>inPump <small>v2.6.15</small></strong><i aria-hidden="true"></i><div id="trackCaption"><span id="trackCaptionText"></span></div><button id="settings" aria-label="Settings" title="Settings"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.6"/><path stroke-width="4" d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button></header>
+<header class="bar plate"><strong>inPump <small>v2.6.16</small></strong><i aria-hidden="true"></i><div id="trackCaption"><span id="trackCaptionText"></span></div><button id="settings" aria-label="Settings" title="Settings"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.6"/><path stroke-width="4" d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button></header>
 
 <div class="glass">
 <div class="meter" aria-label="L"><i id="left"></i></div><canvas id="spec" width="624" height="132"></canvas><div class="meter" aria-label="R"><i id="right"></i></div>
@@ -665,13 +667,13 @@ footer button:active b,footer button.on:active b{
 <section id="source" class="grow">
 <header class="bar air"><h2>RADIO TUNER</h2><button id="pageL" aria-label="Previous page">◀</button><span id="total"></span><button id="pageR" aria-label="Next page">▶</button></header>
 <div class="disk" id="playlistTools" role="group" aria-label="Playlist controls">
-    <button id="append" type="button" aria-label="Add files" title="Add files"><span aria-hidden="true">＋</span></button>
-    <button id="remove" type="button" aria-label="Remove track" title="Remove track"><span aria-hidden="true">−</span></button>
-    <button id="sort" type="button" aria-label="Sort playlist" title="Sort playlist"><span aria-hidden="true">⇅</span></button>
-    <button id="clear" type="button" aria-label="Clear playlist" title="Clear playlist"><span aria-hidden="true">⌫</span></button>
-    <button id="shuffle" type="button" aria-label="Shuffle" title="Shuffle" aria-pressed="false"><span aria-hidden="true">⤨</span></button>
-    <button id="repeat" type="button" aria-label="Repeat" title="Repeat" aria-pressed="false"><span aria-hidden="true">⟳</span></button>
-    <button id="trackArtSwitch" type="button" aria-label="Track artwork" title="Track artwork" aria-pressed="false"><span aria-hidden="true">▣</span></button>
+    <button id="append" type="button" aria-label="Add files" title="Add files"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M9 3v12M3 9h12"/></svg></button>
+    <button id="remove" type="button" aria-label="Remove track" title="Remove track"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M3 9h12"/></svg></button>
+    <button id="sort" type="button" aria-label="Sort playlist" title="Sort playlist"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M6 15V3L3 6m3-3 3 3m3-3v12l-3-3m3 3 3-3"/></svg></button>
+    <button id="clear" type="button" aria-label="Clear playlist" title="Clear playlist"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M7 4h9v10H7L2 9zM9 7l4 4m0-4-4 4"/></svg></button>
+    <button id="shuffle" type="button" aria-label="Shuffle" title="Shuffle" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M3 5h2c3 0 5 8 8 8h2m-2-2 2 2-2 2M3 13h2c3 0 5-8 8-8h2m-2-2 2 2-2 2"/></svg></button>
+    <button id="repeat" type="button" aria-label="Repeat" title="Repeat" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M15 8a6 6 0 1 0-.7 4M15 4v4h-4"/></svg></button>
+    <button id="trackArtSwitch" type="button" aria-label="Track artwork" title="Track artwork" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M3 3h12v12H3zM6 6h6v6H6z"/></svg></button>
 </div>
 <div class="air row tools"><button id="url">＋ URL</button><button id="fav" aria-label="Favorites" title="Favorites" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5 1.2-7-5-5 7-1z"/></svg></button><input class="grow" id="search" enterkeyhint="search" autocomplete="off" type="search" aria-label="Search stations" placeholder="SEARCH"><button id="retry" title="Refresh" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0-.5 6M20 4v6h-6"/></svg></button></div>
 <div class="list" id="list"></div>
