@@ -1,6 +1,8 @@
 package app.inpump.receiver;
 import android.app.*;
 import android.media.AudioManager;
+import android.media.AudioAttributes;
+import android.media.MediaPlayer;
 import android.os.*;
 import android.webkit.*;
 import android.content.*;
@@ -35,7 +37,7 @@ public class Player extends Activity {
  if("https".equals(r.getUrl().getScheme())&&"inpump.example".equals(r.getUrl().getHost())){
   String path=r.getUrl().getPath();
   String type=null;
-  if("/discovery.js".equals(path)||"/places.js".equals(path)||"/covers.js".equals(path)||"/groove.js".equals(path))type="text/javascript";
+  if("/discovery.js".equals(path)||"/places.js".equals(path)||"/covers.js".equals(path)||"/groove.js".equals(path)||"/glass.js".equals(path))type="text/javascript";
   if("/turntable-metal.png".equals(path)||"/turntable-base.png".equals(path)||"/turntable-arm-reference.png".equals(path))type="image/png";
   if(type!=null)try{return new WebResourceResponse(type,"image/png".equals(type)?null:"utf-8",getAssets().open(path.substring(1)));}
   catch(IOException ignored){return new WebResourceResponse("text/plain","utf-8",null);}
@@ -137,7 +139,85 @@ public class Player extends Activity {
  boolean safeMusic(Uri u){String h=u.getHost();return "https".equals(u.getScheme())&&h!=null&&(h.equals("suno.com")||h.endsWith(".suno.com"));}
  void closeMusic(){if(suno!=null){root.removeView(suno);suno.stopLoading();suno.destroy();suno=null;}}
  void musicBack(){if(suno!=null&&suno.canGoBack())suno.goBack();else{closeMusic();js("exitMusic()");}}
+ private final Handler radioHandler=new Handler(Looper.getMainLooper());
+ private MediaPlayer nativeRadio;
+ private int radioGeneration;
+
+ private boolean currentRadio(MediaPlayer player,int generation){
+  return nativeRadio==player&&radioGeneration==generation;
+ }
+
+ private void releaseRadio(){
+  radioHandler.removeCallbacksAndMessages(null);
+  if(nativeRadio!=null){
+   nativeRadio.release();
+   nativeRadio=null;
+  }
+ }
+
+ private void reportRadio(int generation,String state){
+  js("window.androidRadioState?.("+generation+","+JSONObject.quote(state)+")");
+ }
+
+ private void failRadio(MediaPlayer player,int generation){
+  if(!currentRadio(player,generation))return;
+  releaseRadio();
+  reportRadio(generation,"FAILED");
+ }
+
+ private void waitForRadio(MediaPlayer player,int generation){
+  if(!currentRadio(player,generation))return;
+  try{
+   if(player.getCurrentPosition()>0){
+    radioHandler.removeCallbacksAndMessages(null);
+    reportRadio(generation,"LIVE");
+   }else radioHandler.postDelayed(()->waitForRadio(player,generation),120);
+  }catch(IllegalStateException failure){failRadio(player,generation);}
+ }
+
+ private void startRadio(String url,int generation){
+  if(active!=this||isFinishing()||isDestroyed())return;
+  releaseRadio();
+  if(Discovery.publicUrl(url)==null){
+   reportRadio(generation,"FAILED");
+   return;
+  }
+  MediaPlayer player=new MediaPlayer();
+  nativeRadio=player;
+  radioGeneration=generation;
+  try{
+   player.setAudioAttributes(new AudioAttributes.Builder()
+       .setUsage(AudioAttributes.USAGE_MEDIA)
+       .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build());
+   player.setVolume(0f,0f);
+   player.setOnErrorListener((failed,what,extra)->{failRadio(failed,generation);return true;});
+   player.setOnCompletionListener(finished->failRadio(finished,generation));
+   player.setOnPreparedListener(prepared->{
+    if(!currentRadio(prepared,generation))return;
+    try{
+     prepared.start();
+     waitForRadio(prepared,generation);
+    }catch(IllegalStateException failure){failRadio(prepared,generation);}
+   });
+   player.setDataSource(url);
+   player.prepareAsync();
+   radioHandler.postDelayed(()->failRadio(player,generation),20000);
+  }catch(IOException|RuntimeException failure){failRadio(player,generation);}
+ }
+
  public class Host{
+ @JavascriptInterface public void radioStart(String url,int generation){
+  runOnUiThread(()->startRadio(url,generation));
+ }
+ @JavascriptInterface public void radioUnmute(int generation){
+  runOnUiThread(()->{
+   if(nativeRadio!=null&&radioGeneration==generation)nativeRadio.setVolume(1f,1f);
+  });
+ }
+ @JavascriptInterface public void radioStop(int generation){
+  runOnUiThread(()->{if(radioGeneration==generation)releaseRadio();});
+ }
+
 
  @JavascriptInterface public void music(String action,double x,double y,double width){
  if(action==null||action.length()>2000)return;
@@ -207,6 +287,6 @@ public class Player extends Activity {
  web.evaluateJavascript("(()=>{if(!$('options').hidden)$('dismiss').click();else if($('drawer').classList.contains('open'))closeDrawer();else if(document.body.classList.contains('orbit'))$('back').click();else if(trackArtMode&&!radio)$('coverBack').click();else if(artMode&&radio)$('artSwitch').click();else return false;return true})()",v->{if(!"true".equals(v))moveTaskToBack(true);});
  }
  protected void onDestroy(){
- closeMusic();active=null;stopService(new Intent(this,Playback.class));pool.shutdownNow();web.destroy();super.onDestroy();
+ releaseRadio();closeMusic();active=null;stopService(new Intent(this,Playback.class));pool.shutdownNow();web.destroy();super.onDestroy();
  }
 }

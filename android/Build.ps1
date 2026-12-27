@@ -45,7 +45,7 @@ $jars = foreach ($dependency in $dependencies) {
     $jar
 }
 
-$webAssets=@('discovery.js','places.js','covers.js','groove.js','turntable-metal.png','turntable-base.png','turntable-arm-reference.png')
+$webAssets=@('discovery.js','places.js','covers.js','glass.js','groove.js','turntable-metal.png','turntable-base.png','turntable-arm-reference.png')
 foreach($file in $webAssets){
     Copy-Item -LiteralPath "$PSScriptRoot/../app/$file" -Destination $assets
 }

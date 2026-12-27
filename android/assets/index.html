@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src https: data: blob:; media-src https: data: blob:; connect-src https:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>inPump 2.6.16 · Stereo Receiver</title>
+<html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src https: data: blob:; media-src https: data: blob:; connect-src https:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>inPump 2.6.17 · Stereo Receiver</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at center,#303337,#090a0d 75%);font: bold 10px Arial,sans-serif;color:var(--ink);--face:#42464b;--edge:#85898f;--ink:#e1e3e5;--led:#ff973f;--low:#ff5722;--high:#ffed9a;--key:#34373b;--well:#111316}
@@ -534,8 +534,8 @@ body.track-cover main{height:100vh;height:100dvh;min-height:0;width:100%;overflo
 body.track-cover #deck{margin:0;flex:none}
 body.track-cover #coverActions{display:flex;flex:none;min-height:38px;padding:3px 8px;gap:8px}
 #coverActions button{flex:none;min-height:32px;padding:3px 10px;font-size:11px;white-space:nowrap}
-#artRecord{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#artBox:has(#artRecord:not([hidden])) #artImage{visibility:hidden}
+#artRecord,#artGlow,#artGlass{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#artBox:has(#artRecord:not([hidden]),#artGlass:not([hidden])) #artImage{visibility:hidden}
 body.track-cover #source>:not(#artPanel):not(#coverActions){display:none!important}
 #eqFold{display:grid;place-items:center;flex:none}
 #eqFold::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
@@ -630,10 +630,10 @@ footer button:active{transform:none}
 footer button:active b,footer button.on:active b{
     transform:translateY(1px);filter:brightness(.93);box-shadow:inset 0 1px 3px #35424d90,0 0 0 3px #101a22
 }
-</style><script src="starter/playlist.js"></script><script src="places.js"></script><script src="discovery.js"></script><script src="covers.js"></script><script src="groove.js"></script></head>
+</style><script src="starter/playlist.js"></script><script src="places.js"></script><script src="discovery.js"></script><script src="covers.js"></script><script src="glass.js"></script><script src="groove.js"></script></head>
 <body><main>
 <section id="deck">
-<header class="bar plate"><strong>inPump <small>v2.6.16</small></strong><i aria-hidden="true"></i><div id="trackCaption"><span id="trackCaptionText"></span></div><button id="settings" aria-label="Settings" title="Settings"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.6"/><path stroke-width="4" d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button></header>
+<header class="bar plate"><strong>inPump <small>v2.6.17</small></strong><i aria-hidden="true"></i><div id="trackCaption"><span id="trackCaptionText"></span></div><button id="settings" aria-label="Settings" title="Settings"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.6"/><path stroke-width="4" d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button></header>
 
 <div class="glass">
 <div class="meter" aria-label="L"><i id="left"></i></div><canvas id="spec" width="624" height="132"></canvas><div class="meter" aria-label="R"><i id="right"></i></div>
@@ -677,7 +677,7 @@ footer button:active b,footer button.on:active b{
 </div>
 <div class="air row tools"><button id="url">＋ URL</button><button id="fav" aria-label="Favorites" title="Favorites" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5 1.2-7-5-5 7-1z"/></svg></button><input class="grow" id="search" enterkeyhint="search" autocomplete="off" type="search" aria-label="Search stations" placeholder="SEARCH"><button id="retry" title="Refresh" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0-.5 6M20 4v6h-6"/></svg></button></div>
 <div class="list" id="list"></div>
-<div class="list" id="artPanel" hidden><div id="artBox"><b id="artText"></b><img hidden referrerpolicy="no-referrer" alt="" id="artImage"><canvas hidden id="artRecord" aria-hidden="true"></canvas></div><strong id="artName"></strong><small id="artInfo"></small></div>
+<div class="list" id="artPanel" hidden><div id="artBox"><b id="artText"></b><img hidden referrerpolicy="no-referrer" alt="" id="artImage"><canvas hidden id="artGlow" aria-hidden="true"></canvas><canvas hidden id="artGlass" aria-hidden="true"></canvas><canvas hidden id="artRecord" aria-hidden="true"></canvas></div><strong id="artName"></strong><small id="artInfo"></small></div>
 <div id="coverActions" class="bar row"><button id="coverBack" type="button">← PLAYLIST</button><button hidden id="recordMode" type="button" aria-label="Artwork mode">VINYL</button></div>
 <div class="air row bottom"><a id="radioLink" target="_blank" rel="noopener noreferrer">RB</a><span id="place" class="grow clip"></span><button id="scout" hidden>SCAN</button><button id="artSwitch" type="button" aria-label="Station artwork" aria-pressed="false" title="Station artwork"><span class="rocker-cap" aria-hidden="true"><i><b>≡</b></i><i><b>▣</b></i></span></button><span id="buffer"></span></div></section>
 <footer><button id="prev" aria-label="Previous" title="Previous"><b aria-hidden="true">◀◀</b></button><button id="play" aria-label="Play" title="Play"><b aria-hidden="true">▶</b></button><button id="pause" aria-label="Pause" title="Pause"><b aria-hidden="true">Ⅱ</b></button><button id="stop" class="on" aria-label="Stop" title="Stop"><b aria-hidden="true">■</b></button><button id="next" aria-label="Next" title="Next"><b aria-hidden="true">▶▶</b></button><button id="load" class="disk" aria-label="Open file" title="Open file"><b aria-hidden="true">⏏</b></button><button id="globe" class="air" aria-label="Globe" title="Globe"><b aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.7"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M4 6.5q8 3 16 0M4 17.5q8-3 16 0"/></svg></b></button></footer>
@@ -839,24 +839,108 @@ const tags=fold([a.name,a.genre,a.lang,a.codec,a.tags].join(" "));
 return filters.every(k=>/^\d+\+$/.test(k)?a.rate>=parseInt(k):tags.includes(fold(k))||Object.keys(styles).some(w=>styles[w]===k&&tags.includes(fold(w))))
 }
 let artMode=false,trackArtMode=false,artKey='',artJob,coverUrl;
-const recordModes=['photo','groove','scratch'];
-const recordLabels={photo:'COVER',groove:'VINYL',scratch:'REVEAL'};
+const vinylSupported=Boolean(window.inPumpPictureDisc&&window.CanvasRenderingContext2D?.prototype.createConicGradient&&CanvasRenderingContext2D.prototype.roundRect);
+const recordModes=['photo','glass','edge','exposure',...(vinylSupported?['groove','scratch']:[])];
+const recordLabels={photo:'COVER',glass:'LIQUID GLASS',edge:'EDGE GLOW',exposure:'LIGHT WAVES',groove:'VINYL',scratch:'REVEAL'};
 const recordBands=[[32,95],[95,210],[210,430],[430,850],[850,1700],[1700,3500],[3500,7400],[7400,14500]];
 let recordMode=read('mobileRecordMode','groove');
-if(!recordModes.includes(recordMode))recordMode='groove';
+if(!recordModes.includes(recordMode))recordMode=vinylSupported?'groove':'photo';
 let mobileRecord,recordKick,recordKickMean=0,recordKickPulse=0,lastRecordKick=0,lastRecordFrame=0;
 const recordKickWave=new Float32Array(1024);
 const recordEnergy=new Float32Array(recordBands.length);
 
+const edgeLocations=[
+    [[.21,.02],[.50,.02],[.79,.02]],
+    [[.21,.98],[.50,.98],[.79,.98]],
+    [[.02,.21],[.02,.50],[.02,.79]],
+    [[.98,.21],[.98,.50],[.98,.79]]
+];
+const edgeLevels=new Float32Array(edgeLocations.length);
+let edgePalette;
+function artworkEdgePalette(image,width,height,fit){
+    const sample=document.createElement('canvas');
+    sample.width=48;sample.height=48;
+    const context=sample.getContext('2d',{willReadFrequently:true});
+    const scale=fit==='contain'?Math.min(width/image.naturalWidth,height/image.naturalHeight):
+        Math.max(width/image.naturalWidth,height/image.naturalHeight);
+    const iw=image.naturalWidth*scale*48/width,ih=image.naturalHeight*scale*48/height;
+    const fallback='121 190 181';
+    let pixels;
+    try{
+        context.drawImage(image,(48-iw)/2,(48-ih)/2,iw,ih);
+        pixels=context.getImageData(0,0,48,48).data;
+    }catch{return edgeLocations.map(edge=>edge.map(()=>fallback))}
+    return edgeLocations.map((edge,side)=>edge.map(([x,y])=>{
+        const cx=Math.round(x*47),cy=Math.round(y*47);
+        const rx=side<2?7:5,ry=side<2?5:7;
+        let red=0,green=0,blue=0,sum=0;
+        for(let row=Math.max(0,cy-ry);row<=Math.min(47,cy+ry);row++){
+            for(let col=Math.max(0,cx-rx);col<=Math.min(47,cx+rx);col++){
+                const offset=4*(row*48+col);
+                const r=pixels[offset],g=pixels[offset+1],b=pixels[offset+2];
+                if(pixels[offset+3]<128)continue;
+                const max=Math.max(r,g,b);
+                const weight=(.15+max/255)*(1+(max-Math.min(r,g,b))/42);
+                red+=r*weight;green+=g*weight;blue+=b*weight;sum+=weight;
+            }
+        }
+        if(!sum)return fallback;
+        const gain=Math.min(6,220*sum/Math.max(1,red,green,blue));
+        return [red,green,blue].map(channel=>Math.round(28+.87*channel*gain/sum)).join(' ');
+    }));
+}
+function drawEdgeGlow(canvas,width,height,t,dt,energy,pulse){
+    if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+    canvas.hidden=false;
+    const c=canvas.getContext('2d');
+    c.clearRect(0,0,width,height);
+    const thickness=Math.min(width,height)*.19;
+    for(let side=0;side<edgeLocations.length;side++){
+        const target=Math.min(1,energy[side]*1.12+pulse*(side===1?.25:.10));
+        edgeLevels[side]+=(target-edgeLevels[side])*(1-Math.exp(-dt/.20));
+        if(edgeLevels[side]<.012)continue;
+        const horizontal=side<2;
+        const span=(horizontal?width:height)*.32;
+        edgeLocations[side].forEach(([x,y],i)=>{
+            const drift=Math.sin(t/510+i*1.9+side*1.3)*.026*edgeLevels[side];
+            const intensity=edgeLevels[side]*(.39+.12*Math.sin(t/355+i*1.6+side));
+            c.save();
+            c.translate(width*(x+(horizontal?drift:0)),height*(y+(horizontal?0:drift)));
+            c.scale(horizontal?span:thickness,horizontal?thickness:span);
+            const glow=c.createRadialGradient(0,0,0,0,0,1);
+            const color=edgePalette[side][i];
+            glow.addColorStop(0,'rgb('+color+' / '+intensity+')');
+            glow.addColorStop(.47,'rgb('+color+' / '+intensity*.38+')');
+            glow.addColorStop(1,'rgb('+color+' / 0)');
+            c.fillStyle=glow;c.fillRect(-1,-1,2,2);
+            c.restore();
+        });
+    }
+}
+let coverGlass,coverEffectKey='';
+function hideCoverEffects(){
+    $('artGlow').hidden=$('artGlass').hidden=$('artRecord').hidden=true;
+    if(coverEffectKey){
+        coverEffectKey='';
+        coverGlass?.reset();
+        edgeLevels.fill(0);
+    }
+}
 function drawMobileRecord(t){
     const canvas=$('artRecord'),box=$('artBox'),image=$('artImage');
     const width=box.clientWidth,height=box.clientHeight;
     if(!trackArtMode||radio||recordMode==='photo'||image.hidden||!image.complete||
-        !image.naturalWidth||!width||!height||!window.inPumpPictureDisc){
-        canvas.hidden=true;
+        !image.naturalWidth||!width||!height){
+        hideCoverEffects();
         return;
     }
-    if(!mobileRecord)mobileRecord=window.inPumpPictureDisc(canvas);
+    const key=JSON.stringify([image.currentSrc,recordMode,width,height]);
+    if(coverEffectKey!==key){
+        hideCoverEffects();
+        coverEffectKey=key;
+        lastRecordFrame=0;
+        if(recordMode==='edge')edgePalette=artworkEdgePalette(image,width,height,'contain');
+    }
     const dt=lastRecordFrame?Math.min(.075,(t-lastRecordFrame)/1000):0;
     lastRecordFrame=t;
     const audible=playing&&an&&ac&&!direct&&Number($('vol').value)>0;
@@ -891,8 +975,24 @@ function drawMobileRecord(t){
         recordKickMean=recordKickPulse=0;
     }
     const scale=Math.min(1.5,window.devicePixelRatio||1,850/Math.max(width,height));
+    const w=Math.round(width*scale),h=Math.round(height*scale);
+    if(recordMode==='edge'||recordMode==='glass'||recordMode==='exposure'){
+        const glow=$('artGlow'),glass=$('artGlass');
+        if(!audible){glow.hidden=glass.hidden=true;coverGlass?.reset();edgeLevels.fill(0);return}
+        const mids=(recordEnergy[3]+recordEnergy[4]+recordEnergy[5])/3;
+        const highs=Math.max(recordEnergy[6],recordEnergy[7]);
+        if(recordMode==='edge'){
+            drawEdgeGlow(glow,w,h,t,dt,[mids,recordEnergy[0],recordEnergy[2],highs],recordKickPulse);
+        }else{
+            if(coverGlass===undefined)coverGlass=window.inPumpGlass?.(glass)||null;
+            const signal={mids,highs,bassHit:t-lastRecordKick<45?recordKickPulse:0,midEnergy:mids,highEnergy:highs};
+            glass.hidden=!coverGlass?.draw(image,w,h,t,signal,'contain',recordMode);
+        }
+        return;
+    }
+    mobileRecord??=window.inPumpPictureDisc(canvas);
     const position=Math.max(0,elapsed());
-    canvas.hidden=!mobileRecord.draw(image,Math.round(width*scale),Math.round(height*scale),position,{
+    canvas.hidden=!mobileRecord.draw(image,w,h,position,{
         time:t,duration:local?.d,track:local,cycle:armPlaybackCycle,engaged:playing||position>0,
         running:playing,rimSignal:recordEnergy,beat:recordKickPulse,scratch:recordMode==='scratch',mobile:true
     });
@@ -935,7 +1035,7 @@ $('trackArtSwitch').setAttribute('aria-pressed',String(!radio&&open));
 $('trackArtSwitch').disabled=!local;
 $('artSwitch').setAttribute('aria-pressed',open);
 $('artPanel').hidden=!open;$('list').hidden=open;
-if(!open){$('artRecord').hidden=true;clearTimeout(trackCaptionTimer);artKey='';artJob?.abort();if(coverUrl){URL.revokeObjectURL(coverUrl);coverUrl=null}return}
+if(!open){hideCoverEffects();clearTimeout(trackCaptionTimer);artKey='';artJob?.abort();if(coverUrl){URL.revokeObjectURL(coverUrl);coverUrl=null}return}
 if(!radio){
     const track=local,key='track:'+track.url;
     $('artName').textContent=track.name;$('artName').title=track.name;
@@ -943,7 +1043,7 @@ if(!radio){
     if(artKey===key)return;
     artKey=key;artJob?.abort();artJob=new AbortController();
     if(coverUrl){URL.revokeObjectURL(coverUrl);coverUrl=null}
-    const image=$('artImage');$('artRecord').hidden=true;image.hidden=true;image.removeAttribute('src');
+    const image=$('artImage');hideCoverEffects();image.hidden=true;image.removeAttribute('src');
     $('artText').textContent=track.name.slice(0,2).toUpperCase();
     clearTimeout(trackCaptionTimer);
     const started=performance.now();
@@ -993,8 +1093,7 @@ $('eqFold').onclick=()=>{
     if(radio)requestAnimationFrame(lines);
 };
 const mode=$('recordMode');
-mode.hidden=!(window.inPumpPictureDisc&&CanvasRenderingContext2D.prototype.createConicGradient&&CanvasRenderingContext2D.prototype.roundRect);
-if(mode.hidden)recordMode='photo';
+mode.hidden=false;
 const updateMode=()=>{
     mode.textContent=recordLabels[recordMode];
     mode.setAttribute('aria-label','Artwork mode: '+recordLabels[recordMode]);
@@ -1325,7 +1424,7 @@ let options=nearest().best.map(p=>p.a);if(!options.length)return;
 if(playing&&air===options[0]&&source==='LIVE')return;
 play(options.shift(),options)
 }
-let hissOn=read('stationHiss',false),noiseBuffer,noiseBus;
+let hissOn=read('stationHiss',true),noiseBuffer,noiseBus;
 function tuning(){
 if(!ac||!hissOn)return;
 fadeNoise();
@@ -1342,8 +1441,9 @@ const source=ac.createBufferSource(),gain=ac.createGain(),now=ac.currentTime;
 source.buffer=noiseBuffer;
 gain.gain.setValueAtTime(0,now);
 gain.gain.linearRampToValueAtTime(.045,now+.025);
-gain.gain.setTargetAtTime(0,now+.10,.06);
+gain.gain.setTargetAtTime(0,now+.24,.045);
 source.connect(gain).connect(master);
+source.onended=()=>{source.disconnect();gain.disconnect();if(noiseBus===gain)noiseBus=null};
 noiseBus=gain;
 source.start();
 }
@@ -1414,9 +1514,10 @@ $('live').classList.toggle('quiet',s!=='LIVE');
 $('halt').textContent=playing?'■ STOP':'▶ PLAY';$('live').classList.toggle('raw',direct&&s==='LIVE');$('status').classList.toggle('error',/ERROR|BLOCKED/.test(s));$('status').textContent=s;$('live').textContent=s}
 function elapsed(){return playing&&radio?ac.currentTime-start:playing&&!radio?(media?media.currentTime:pos+ac.currentTime-start):pos}
 function silence(){if(voices){voices.disconnect();voices=null}}
-function stop(hold=false){fadeNoise();settle=0;attempt++;direct=false;
+let cancelRadio=null;
+function stop(hold=false){cancelRadio?.();cancelRadio=null;fadeNoise();settle=0;attempt++;direct=false;
 pos=hold&&!radio?elapsed():0;playing=false;clearTimeout(stopLater);stopLater=setTimeout(()=>Receiver.status(''),250);generation++;silence();
-if(media){let m=media;media=null;m._hls?.destroy();m.pause();m.removeAttribute('src');m.load()}
+if(media){const m=media;media=null;releaseAudio(m)}
 source='';refresh()
 }
 function synth(){
@@ -1428,40 +1529,178 @@ audio();let offset=item===current()&&!playing?pos:0;stop();pos=offset;
 if(radio){air=item;page=0;if(item.x!=null&&!document.body.classList.contains('orbit')&&(!center||!nearby||!ordered.slice(0,localCount).includes(item)))locate(item.x,item.y);$('list').scrollTop=0}else local=item;
 playing=true;clearTimeout(stopLater);Receiver.status(item.name||'inPump');start=ac.currentTime;direct=false;dirty=true;
 if(!radio&&!item.url){synth();refresh();return}
-if(radio)tuning();const id=generation,token=attempt;
-const segmented=radio&&/\.m3u8(?:[?#]|$)/i.test(item.url)&&window.Hls?.isSupported();
-function connect(raw,useHls=false){
+if(radio){playRadio(item,alternates);return}
+const id=generation;
 const m=media=new Audio();
-direct=raw;
-if(!raw){m.crossOrigin='anonymous';m._node=ac.createMediaElementSource(m);m._node.connect(filters[0])}
-else{m.volume=outputLevel()}
-source=radio?'SEARCHING…':'…';
-let timer;
+m._node=ac.createMediaElementSource(m);
+m._node.connect(filters[0]);
+source='…';
 const valid=()=>generation===id&&media===m;
+const timer=setTimeout(fail,20000);
 function fail(){
-if(!valid())return;
-clearTimeout(timer);media=null;m._hls?.destroy();m.pause();m.removeAttribute('src');m.load();
-if(useHls){connect(false);return}
-if(radio&&!raw&&source!=='LIVE'){connect(true);return}
-if(radio&&token===attempt&&alternates.length){play(alternates.shift(),alternates);return}
-stop();notice(radio?'NO AUDIO':'AUDIO ERROR')
+    if(!valid())return;
+    clearTimeout(timer);
+    stop();
+    source='AUDIO ERROR';
+    refresh();
 }
-const wait=()=>{clearTimeout(timer);timer=setTimeout(fail,useHls?14000:radio?6500:20000)};
-m.onplaying=()=>{if(valid()){clearTimeout(timer);lockSound();if(radio&&source!=='LIVE')start=ac.currentTime;source=radio?'LIVE':'FILE';refresh()}};
-m.onwaiting=m.onstalled=()=>{if(valid()&&radio&&m.readyState<3){source='BUFFER';wait();refresh()}};
-m.onerror=fail;m.onended=()=>{if(valid()){if(radio)fail();else advance()}};
-wait();
-if(useHls){
- try{
- const h=m._hls=new window.Hls({enableWorker:false,lowLatencyMode:false,backBufferLength:12,maxBufferLength:20,liveSyncDurationCount:3});
- h.on(window.Hls.Events.ERROR,(_,e)=>{if(e.fatal&&valid())fail()});
- h.on(window.Hls.Events.MANIFEST_PARSED,()=>{if(valid())m.play().catch(fail)});
- h.loadSource(item.url);h.attachMedia(m)
- }catch{fail();return}
-}else{m.src=item.url;if(!radio)m.currentTime=pos;m.play().catch(fail)}
-refresh()
+m.onplaying=()=>{if(valid()){clearTimeout(timer);source='FILE';refresh()}};
+m.onerror=fail;
+m.onended=()=>{if(valid())advance()};
+m.src=item.url;
+m.currentTime=pos;
+m.play().catch(fail);
+refresh();
 }
-connect(false,!!segmented)
+
+let nativeRadioEvent=null;
+window.androidRadioState=(id,state)=>nativeRadioEvent?.(id,state);
+function releaseAudio(m){
+    m.onplaying=m.ontimeupdate=m.onwaiting=m.onstalled=m.onended=m.onerror=null;
+    m._node?.disconnect();
+    m._hls?.destroy();
+    m.pause();
+    m.removeAttribute('src');
+    m.load();
+}
+function playRadio(item,alternates){
+    const id=generation;
+    const candidates=new Set();
+    let winner=null,directStarted=false,nativeStarted=false,nativePending=false;
+    let directTimer,nativeTimer,hissTimer;
+    const current=()=>generation===id;
+    const native=window.Receiver?.radioStart;
+    const segmented=/\.m3u8(?:[?#]|$)/i.test(item.url||'')&&window.Hls?.isSupported();
+    source='SEARCHING…';
+    refresh();
+    cancelRadio=()=>{
+        clearTimeout(hissTimer);
+        clearTimeout(directTimer);
+        clearTimeout(nativeTimer);
+        for(const candidate of candidates)discard(candidate);
+        media=null;
+        if(nativeStarted)Receiver.radioStop(id);
+        nativeRadioEvent=null;
+    };
+    function discard(candidate){
+        clearTimeout(candidate.timer);
+        candidates.delete(candidate);
+        if(media===candidate.audio)media=null;
+        releaseAudio(candidate.audio);
+    }
+    function exhausted(){
+        if(!current()||winner||candidates.size||nativePending)return;
+        if(!directStarted){beginDirect();return}
+        if(native&&!nativeStarted&&/^https:\/\//i.test(item.url||'')){beginNative();return}
+        if(alternates.length){play(alternates[0],alternates.slice(1));return}
+        stop();
+        source='NO AUDIO';
+        refresh();
+    }
+    function live(){
+        if(source!=='LIVE')start=ac.currentTime;
+        source='LIVE';
+        lockSound();
+        refresh();
+    }
+    function buffering(){
+        if(source==='BUFFER')return;
+        source='BUFFER';
+        refresh();
+    }
+    function beginNative(){
+        if(!current()||winner||nativeStarted||!native||!/^https:\/\//i.test(item.url||''))return;
+        nativeStarted=nativePending=true;
+        nativeRadioEvent=(token,state)=>{
+            if(!current()||token!==id||!nativePending&&winner!=='native')return;
+            if(state==='LIVE'){
+                nativePending=false;
+                winner='native';
+                direct=true;
+                Receiver.radioUnmute(id);
+                for(const candidate of candidates)discard(candidate);
+                live();
+            }else{
+                nativePending=false;
+                if(winner==='native')winner=null;
+                exhausted();
+            }
+        };
+        Receiver.radioStart(item.url,id);
+    }
+    function beginDirect(){
+        if(!current()||winner||directStarted)return;
+        directStarted=true;
+        connect(true);
+    }
+    function connect(raw){
+        if(!item.url){directStarted=true;exhausted();return}
+        const m=new Audio();
+        const candidate={audio:m,timer:null};
+        candidates.add(candidate);
+        const valid=()=>current()&&candidates.has(candidate);
+        const arm=()=>{clearTimeout(candidate.timer);candidate.timer=setTimeout(fail,18000)};
+        function fail(){
+            if(!valid())return;
+            if(winner===candidate)winner=null;
+            discard(candidate);
+            exhausted();
+        }
+        m.muted=true;
+        m.volume=outputLevel();
+        if(!raw){
+            m.crossOrigin='anonymous';
+            try{
+                m._node=ac.createMediaElementSource(m);
+                m._node.connect(filters[0]);
+                m.volume=1;
+            }catch{fail();return}
+        }
+        m.ontimeupdate=()=>{
+            if(!valid()||m.paused||m.currentTime<=0||m.readyState<2)return;
+            clearTimeout(candidate.timer);
+            if(winner===candidate){if(source!=='LIVE')live();return}
+            if(winner)return;
+            winner=candidate;
+            clearTimeout(directTimer);
+            clearTimeout(nativeTimer);
+            if(nativePending){nativePending=false;Receiver.radioStop(id)}
+            for(const other of candidates)if(other!==candidate)discard(other);
+            media=m;
+            direct=raw;
+            m.muted=false;
+            live();
+        };
+        m.onwaiting=m.onstalled=()=>{
+            if(!valid()||m.readyState>=3||winner&&winner!==candidate)return;
+            if(source!=='BUFFER'&&winner===candidate)arm();
+            buffering();
+        };
+        m.onerror=m.onended=fail;
+        arm();
+        if(segmented){
+            try{
+                const h=m._hls=new window.Hls({enableWorker:false,lowLatencyMode:false,backBufferLength:12,maxBufferLength:20});
+                h.on(window.Hls.Events.ERROR,(_,event)=>{if(event.fatal)fail()});
+                h.on(window.Hls.Events.MANIFEST_PARSED,()=>{if(valid())m.play().catch(fail)});
+                h.loadSource(item.url);
+                h.attachMedia(m);
+                return;
+            }catch{fail();return}
+        }
+        m.src=item.url;
+        m.play().catch(fail);
+    }
+    function begin(){
+        if(!current())return;
+        directTimer=setTimeout(beginDirect,2200);
+        nativeTimer=setTimeout(beginNative,7500);
+        connect(false);
+    }
+    if(hissOn&&item.url){
+        tuning();
+        hissTimer=setTimeout(begin,360);
+    }else begin();
 }
 function step(dir){
 let a=radio?matches():tracks;if(radio&&nearby)a.sort((x,y)=>(distances.get(x)??-1)-(distances.get(y)??-1));let n=a.length;if(!n)return;
@@ -1544,7 +1783,7 @@ let icons=['M2 4h3v16H2z M6 12l8-8v16z M14 12l8-8v16z','M5 3l16 9-16 9z','M5 4h5
 document.querySelectorAll('footer button:not(#globe) b').forEach((b,i)=>b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[i]+'"/></svg>');
 }
 function refresh(){
-if(radio)$('buffer').textContent=source==='LIVE'?'● LIVE':playing?source:'STOP';
+if(radio)$('buffer').textContent=source==='LIVE'?'● LIVE':source||'STOP';
 showArt();
 $('fav').setAttribute('aria-pressed',String(fav));
 details();
@@ -1552,7 +1791,7 @@ let a=current();document.body.classList.toggle('radio',radio);
 $('title').textContent=a?.name||'—';$('title').style.setProperty('--shift',Math.min(0,$('title').parentNode.clientWidth-$('title').scrollWidth)+'px');
 $('station').textContent=channelName(air);$('station').title=air.name;updateStar($('starAir'),air);
 $('meta').textContent=(radio?(direct?'DIRECT · EQ BYPASS':media?._hls?'HLS':air.codec||air.genre||"RADIO"):local?.format||'SYNTH')+' · '+(a?.rate?a.rate+'k · ':'')+(ac?ac.sampleRate/1000+' kHz':'STEREO');
-notice(playing?source:pos?'PAUSE':'STOP');
+notice(source||(pos?'PAUSE':'STOP'));
 $('seek').max=local?.d||0;$('seek').disabled=!local?.d;
 [true,a?.format==='MP3'||source==='LIVE'&&air.url?.endsWith('.mp3'),enabled&&!direct,!radio&&repeat,!radio&&shuffle,source==='LIVE'].forEach((v,i)=>$('badges').children[i].classList.toggle('on',!!v));
 for(let [key,v] of Object.entries({shuffle,repeat,fav,eq:enabled,play:playing,pause:!playing&&pos>0,stop:!playing&&!pos}))$(key).classList.toggle('on',v);
